@@ -32,3 +32,10 @@ This is a **full-stack e-commerce application** that demonstrates modern web dev
 - **JWT** - Secure authentication tokens
 - **Pydantic** - Data validation and serialization
 
+### **DevOps & Infrastructure**
+- **Docker** - Application containerization
+- **Docker Compose** - Multi-container orchestration
+- **Nginx** - Reverse proxy and static file serving
+
+## 🚀 **Key Features Implemented**
+
