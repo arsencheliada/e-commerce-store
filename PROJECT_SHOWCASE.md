@@ -15,3 +15,12 @@ This is a **full-stack e-commerce application** that demonstrates modern web dev
 ✅ **API Documentation** - Auto-generated Swagger UI  
 ✅ **Docker Deployment** - Containerized application stack  
 
+## 🏗️ **Technical Architecture**
+
+### **Frontend Stack**
+- **React 18** - Modern UI with hooks and context
+- **React Router** - Client-side routing with protected routes
+- **Tailwind CSS** - Utility-first styling with responsive design
+- **Axios** - HTTP client with interceptors
+- **Context API** - Global state management
+
