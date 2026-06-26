@@ -39,3 +39,34 @@ This is a **full-stack e-commerce application** that demonstrates modern web dev
 
 ## 🚀 **Key Features Implemented**
 
+### **Customer Experience**
+1. **Product Discovery**
+   - Search and filter functionality
+   - Category-based browsing
+   - Featured products section
+   - Product detail pages with image galleries
+
+2. **Shopping Cart**
+   - Add/remove items with real-time updates
+   - Quantity management
+   - Persistent cart across sessions
+   - Cart drawer with smooth animations
+
+3. **Favorites System**
+   - Heart icon to save products
+   - Persistent favorites across page refreshes
+   - Real-time count updates in header
+   - Dedicated favorites page
+
+4. **Checkout Process**
+   - Order summary with item details
+   - Shipping address form
+   - Payment method selection
+   - Order confirmation and tracking
+
+5. **User Account**
+   - Secure registration and login
+   - Order history with detailed information
+   - Profile management
+   - Password reset functionality
+
