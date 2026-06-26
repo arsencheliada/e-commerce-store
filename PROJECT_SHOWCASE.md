@@ -24,3 +24,11 @@ This is a **full-stack e-commerce application** that demonstrates modern web dev
 - **Axios** - HTTP client with interceptors
 - **Context API** - Global state management
 
+### **Backend Stack**
+- **FastAPI** - High-performance Python web framework
+- **SQLAlchemy** - Python ORM with relationship mapping
+- **PostgreSQL** - Relational database with ACID compliance
+- **Redis** - In-memory caching and session storage
+- **JWT** - Secure authentication tokens
+- **Pydantic** - Data validation and serialization
+
