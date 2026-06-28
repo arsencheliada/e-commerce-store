@@ -95,3 +95,29 @@ This is a **full-stack e-commerce application** that demonstrates modern web dev
    - Role-based access control
    - User activity tracking
 
+### **Technical Features**
+1. **API Design**
+   - RESTful API with proper HTTP methods
+   - API versioning (`/api/v1/`)
+   - Comprehensive error handling
+   - Request/response validation
+
+2. **Database Design**
+   - Normalized schema with proper relationships
+   - Foreign key constraints
+   - Indexed columns for performance
+   - JSON fields for flexible data storage
+
+3. **Security**
+   - JWT-based authentication
+   - Password hashing with bcrypt
+   - CORS configuration
+   - Input validation and sanitization
+   - Role-based access control
+
+4. **Performance**
+   - Database query optimization
+   - Image compression and optimization
+   - Lazy loading for components
+   - Caching with Redis
+
