@@ -70,3 +70,28 @@ This is a **full-stack e-commerce application** that demonstrates modern web dev
    - Profile management
    - Password reset functionality
 
+### **Admin Panel**
+1. **Dashboard**
+   - Real-time statistics (products, orders, revenue)
+   - Quick action buttons
+   - Recent orders overview
+   - Performance metrics
+
+2. **Product Management**
+   - CRUD operations for products
+   - Image upload with preview
+   - Bulk operations
+   - Category management
+   - Stock tracking
+
+3. **Order Management**
+   - Order listing with filters
+   - Detailed order view with customer info
+   - Status updates (pending, processing, shipped, delivered)
+   - Order notes and tracking
+
+4. **User Management**
+   - Customer account overview
+   - Role-based access control
+   - User activity tracking
+
