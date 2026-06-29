@@ -121,3 +121,13 @@ This is a **full-stack e-commerce application** that demonstrates modern web dev
    - Lazy loading for components
    - Caching with Redis
 
+## 📊 **Database Schema**
+
+The application uses a well-designed PostgreSQL schema with the following key tables:
+
+- **users** - Customer and admin accounts
+- **products** - Product catalog with images and pricing
+- **orders** - Order records with shipping information
+- **order_items** - Individual items within orders
+- **cart_items** - Shopping cart persistence
+
