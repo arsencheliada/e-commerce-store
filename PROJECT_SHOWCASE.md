@@ -142,3 +142,11 @@ The backend provides a comprehensive REST API with 20+ endpoints covering:
 - **Admin** - Product and order management
 - **Upload** - Image file handling
 
+## 🎨 **UI/UX Design**
+
+- **Modern Design** - Clean, professional interface
+- **Responsive Layout** - Works on desktop, tablet, and mobile
+- **Interactive Elements** - Smooth animations and transitions
+- **User Feedback** - Loading states, error messages, success notifications
+- **Accessibility** - Proper contrast, keyboard navigation, screen reader support
+
