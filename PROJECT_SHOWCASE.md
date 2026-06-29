@@ -131,3 +131,14 @@ The application uses a well-designed PostgreSQL schema with the following key ta
 - **order_items** - Individual items within orders
 - **cart_items** - Shopping cart persistence
 
+## 🔧 **API Endpoints**
+
+The backend provides a comprehensive REST API with 20+ endpoints covering:
+
+- **Authentication** - Login, signup, token verification
+- **Products** - CRUD operations, search, filtering
+- **Cart** - Add, update, remove items
+- **Orders** - Create, view, track orders
+- **Admin** - Product and order management
+- **Upload** - Image file handling
+
