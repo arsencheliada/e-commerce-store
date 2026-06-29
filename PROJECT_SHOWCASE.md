@@ -166,3 +166,11 @@ The backend provides a comprehensive REST API with 20+ endpoints covering:
 - **Database Migrations** - Schema versioning and updates
 - **Static File Serving** - Optimized image delivery
 
+## 📈 **Performance Metrics**
+
+- **Page Load Time** - Optimized for fast loading
+- **Database Queries** - Efficient query patterns
+- **Image Optimization** - Compressed and responsive images
+- **Bundle Size** - Code splitting and lazy loading
+- **Caching** - Redis for session and data caching
+
