@@ -12,3 +12,17 @@ A modern, full-stack e-commerce application built with **React**, **FastAPI**, a
 
 > 🚀 **Live Demo Available** | 📱 **Mobile Responsive** | 🔒 **Production Ready** | 🐳 **Dockerized**
 
+## 📋 **Table of Contents**
+
+- [🚀 Live Demo](#-live-demo)
+- [📸 Screenshots](#-screenshots)
+- [🏗️ Architecture](#️-architecture)
+- [🛠️ Tech Stack](#️-tech-stack)
+- [✨ Key Features](#-key-features)
+- [🚀 Quick Start](#-quick-start)
+- [📊 Database Schema](#-database-schema)
+- [🔧 API Endpoints](#-api-endpoints)
+- [🧪 Testing](#-testing)
+- [🚀 Deployment](#-deployment)
+- [🤝 Contributing](#-contributing)
+
