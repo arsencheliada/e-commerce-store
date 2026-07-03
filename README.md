@@ -42,3 +42,10 @@ A modern, full-stack e-commerce application built with **React**, **FastAPI**, a
 
 </div>
 
+### **🏠 Local Development**
+- **Frontend**: http://localhost:3000
+- **Admin Panel**: http://localhost:5030
+- **API Documentation**: http://localhost:8000/docs
+
+> See the [Project Showcase](PROJECT_SHOWCASE.md) for implementation details.
+
