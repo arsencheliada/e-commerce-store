@@ -26,3 +26,19 @@ A modern, full-stack e-commerce application built with **React**, **FastAPI**, a
 - [🚀 Deployment](#-deployment)
 - [🤝 Contributing](#-contributing)
 
+## 🚀 **Live Demo**
+
+### **🌐 Production URLs**
+
+<div align="center">
+
+[![🛒 Customer Frontend](https://img.shields.io/badge/🛒_Customer_Frontend-Live_App-brightgreen?style=for-the-badge&logo=react&logoColor=white)](https://ecommerce-frontend-192614808954.us-central1.run.app)
+
+[![👨‍💼 Admin Panel](https://img.shields.io/badge/👨‍💼_Admin_Panel-Management_Dashboard-blue?style=for-the-badge&logo=react&logoColor=white)](https://ecommerce-admin-frontend-192614808954.us-central1.run.app)
+
+[![🔧 API Documentation](https://img.shields.io/badge/🔧_API_Documentation-Swagger_UI-green?style=for-the-badge&logo=fastapi&logoColor=white)](https://ecommerce-backend-192614808954.us-central1.run.app/docs)
+
+[![🏥 Health Check](https://img.shields.io/badge/🏥_Health_Check-API_Status-red?style=for-the-badge&logo=health&logoColor=white)](https://ecommerce-backend-192614808954.us-central1.run.app/health)
+
+</div>
+
