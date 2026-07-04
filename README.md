@@ -68,3 +68,8 @@ A modern, full-stack e-commerce application built with **React**, **FastAPI**, a
 ![Product Detail](frontend/public/screenshots/product-detail.png)
 *Detailed product view with image gallery, pricing, and add-to-cart functionality*
 
+### 🛒 Shopping Cart
+
+![Cart Drawer](frontend/public/screenshots/cart-drawer.png)
+*Interactive cart drawer with item management and checkout flow*
+
