@@ -58,3 +58,8 @@ A modern, full-stack e-commerce application built with **React**, **FastAPI**, a
 ![Homepage](frontend/public/screenshots/homepage.png)
 *Modern landing page with hero section, featured products, and responsive design*
 
+### 🛍️ Product Listing
+
+![Product Listing](frontend/public/screenshots/listing.png)
+*Product grid with search, filtering, and real-time favorites functionality*
+
