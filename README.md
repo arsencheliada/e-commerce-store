@@ -63,3 +63,8 @@ A modern, full-stack e-commerce application built with **React**, **FastAPI**, a
 ![Product Listing](frontend/public/screenshots/listing.png)
 *Product grid with search, filtering, and real-time favorites functionality*
 
+### 📱 Product Detail
+
+![Product Detail](frontend/public/screenshots/product-detail.png)
+*Detailed product view with image gallery, pricing, and add-to-cart functionality*
+
