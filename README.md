@@ -49,3 +49,12 @@ A modern, full-stack e-commerce application built with **React**, **FastAPI**, a
 
 > See the [Project Showcase](PROJECT_SHOWCASE.md) for implementation details.
 
+## 📸 **Screenshots**
+
+### **Frontend Customer Experience**
+
+### 🏠 Homepage
+
+![Homepage](frontend/public/screenshots/homepage.png)
+*Modern landing page with hero section, featured products, and responsive design*
+
