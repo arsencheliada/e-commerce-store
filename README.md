@@ -85,3 +85,8 @@ A modern, full-stack e-commerce application built with **React**, **FastAPI**, a
 
 ### **Admin Panel**
 
+### 🔑 Admin Login
+
+![Admin Login](admin-frontend/public/screenshots/admin-login.png)
+*Secure admin authentication with role-based access control*
+
