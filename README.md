@@ -73,3 +73,8 @@ A modern, full-stack e-commerce application built with **React**, **FastAPI**, a
 ![Cart Drawer](frontend/public/screenshots/cart-drawer.png)
 *Interactive cart drawer with item management and checkout flow*
 
+### 💳 Checkout Process
+
+![Checkout](frontend/public/screenshots/checkout.png)
+*Complete checkout form with order summary and payment processing*
+
