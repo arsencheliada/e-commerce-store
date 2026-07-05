@@ -78,3 +78,10 @@ A modern, full-stack e-commerce application built with **React**, **FastAPI**, a
 ![Checkout](frontend/public/screenshots/checkout.png)
 *Complete checkout form with order summary and payment processing*
 
+### 🔐 User Authentication
+
+![Login](frontend/public/screenshots/login.png)
+*Secure login system with error handling and form validation*
+
+### **Admin Panel**
+
