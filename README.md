@@ -90,3 +90,8 @@ A modern, full-stack e-commerce application built with **React**, **FastAPI**, a
 ![Admin Login](admin-frontend/public/screenshots/admin-login.png)
 *Secure admin authentication with role-based access control*
 
+### 📊 Admin Dashboard
+
+![Admin Dashboard](admin-frontend/public/screenshots/admin-dashboard.png)
+*Comprehensive dashboard with real-time statistics and quick actions*
+
