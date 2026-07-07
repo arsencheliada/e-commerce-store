@@ -112,3 +112,8 @@ A modern, full-stack e-commerce application built with **React**, **FastAPI**, a
 ![API Docs](backend/screenshots/api-docs.png)
 *Interactive Swagger UI documentation for all API endpoints*
 
+### 🔧 API Version
+
+![API Version](backend/screenshots/api-version.png)
+*API versioning and endpoint information*
+
