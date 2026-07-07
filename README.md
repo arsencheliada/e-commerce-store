@@ -100,3 +100,10 @@ A modern, full-stack e-commerce application built with **React**, **FastAPI**, a
 ![Admin Products](admin-frontend/public/screenshots/admin-products.png)
 *Complete CRUD operations for product management with image upload*
 
+### 📋 Order Management
+
+![Admin Orders](admin-frontend/public/screenshots/admin-orders.png)
+*Order tracking and management with status updates and customer details*
+
+### **Backend API**
+
