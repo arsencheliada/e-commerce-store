@@ -95,3 +95,8 @@ A modern, full-stack e-commerce application built with **React**, **FastAPI**, a
 ![Admin Dashboard](admin-frontend/public/screenshots/admin-dashboard.png)
 *Comprehensive dashboard with real-time statistics and quick actions*
 
+### 📦 Product Management
+
+![Admin Products](admin-frontend/public/screenshots/admin-products.png)
+*Complete CRUD operations for product management with image upload*
+
