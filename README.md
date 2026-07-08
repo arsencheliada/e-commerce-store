@@ -134,3 +134,30 @@ A modern, full-stack e-commerce application built with **React**, **FastAPI**, a
 | **Response Time** | < 200ms |
 | **Uptime** | 99.9%+ |
 
+## 🏗️ **Architecture**
+
+```mermaid
+graph TB
+    subgraph "Frontend Layer"
+        A[React Frontend<br/>localhost:3000]
+        B[Admin Panel<br/>localhost:5030]
+    end
+    
+    subgraph "Backend Layer"
+        C[FastAPI Server<br/>localhost:8000]
+        D[PostgreSQL Database]
+    end
+    
+    subgraph "Infrastructure"
+        F[Docker Containers]
+    end
+    
+    A --> C
+    B --> C
+    C --> D
+    F --> A
+    F --> B
+    F --> C
+    F --> D
+```
+
