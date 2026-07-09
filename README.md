@@ -161,3 +161,12 @@ graph TB
     F --> D
 ```
 
+## 🛠️ **Tech Stack**
+
+### **Frontend**
+- **React 18** - Modern UI library
+- **React Router** - Client-side routing
+- **Tailwind CSS** - Utility-first CSS framework
+- **Axios** - HTTP client
+- **Context API** - State management
+
