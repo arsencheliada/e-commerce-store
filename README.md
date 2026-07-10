@@ -170,3 +170,10 @@ graph TB
 - **Axios** - HTTP client
 - **Context API** - State management
 
+### **Backend**
+- **FastAPI** - Modern Python web framework
+- **SQLAlchemy** - Python ORM
+- **PostgreSQL** - Relational database
+- **JWT** - Authentication tokens
+- **Pydantic** - Data validation
+
