@@ -177,3 +177,13 @@ graph TB
 - **JWT** - Authentication tokens
 - **Pydantic** - Data validation
 
+### **DevOps & Infrastructure**
+- **Docker** - Containerization
+- **Docker Compose** - Multi-container orchestration
+- **Google Cloud Run** - Serverless container platform with managed HTTP routing
+- **Google Cloud Storage** - Persistent image storage
+- **Cloud SQL (PostgreSQL)** - Managed database service
+- **Cloud Build** - CI/CD pipeline
+
+## ✨ **Key Features**
+
