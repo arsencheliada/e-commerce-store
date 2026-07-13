@@ -187,3 +187,14 @@ graph TB
 
 ## ✨ **Key Features**
 
+### **Feature Comparison**
+
+| Feature | Frontend | Admin Panel | Backend API |
+|---------|----------|-------------|-------------|
+| **Authentication** | ✅ JWT Login/Signup | ✅ Admin Auth | ✅ Token Validation |
+| **Product Management** | ✅ Browse/Search | ✅ CRUD Operations | ✅ REST API |
+| **Order Management** | ✅ Place Orders | ✅ Track/Update | ✅ Order Processing |
+| **Image Upload** | ❌ | ✅ Direct Upload | ✅ File Handling |
+| **Real-time Updates** | ✅ Live Sync | ✅ Live Sync | ✅ WebSocket Ready |
+| **Responsive Design** | ✅ Mobile First | ✅ Desktop Optimized | ❌ |
+
