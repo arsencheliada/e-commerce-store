@@ -198,3 +198,12 @@ graph TB
 | **Real-time Updates** | ✅ Live Sync | ✅ Live Sync | ✅ WebSocket Ready |
 | **Responsive Design** | ✅ Mobile First | ✅ Desktop Optimized | ❌ |
 
+### **Customer Features**
+- 🛍️ **Product Browsing** - Search, filter, and categorize products
+- ❤️ **Favorites System** - Save products for later (persistent across sessions)
+- 🛒 **Shopping Cart** - Add/remove items with real-time updates
+- 💳 **Checkout Process** - Complete order placement with validation
+- 📱 **Responsive Design** - Mobile-first approach
+- 🔐 **User Authentication** - Secure login/signup system
+- 📦 **Order History** - Track past orders with detailed information
+
