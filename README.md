@@ -215,3 +215,14 @@ graph TB
 - 🔄 **Real-time Sync** - Changes reflect instantly across frontend
 - 📈 **Analytics** - Sales and performance metrics
 
+### **Technical Features**
+- 🚀 **API Versioning** - `/api/v1/` endpoint structure
+- 🔒 **JWT Authentication** - Secure token-based auth
+- 💾 **Data Persistence** - Cloud SQL (PostgreSQL) with proper relationships
+- 🖼️ **Image Upload** - Google Cloud Storage for persistent file storage
+- 🔄 **CORS Support** - Cross-origin resource sharing
+- 📝 **API Documentation** - Auto-generated Swagger UI
+- 🐳 **Dockerized** - Containerized with Docker
+- ☁️ **Cloud Native** - Deployed on Google Cloud Run
+- 🔄 **CI/CD** - Automated deployments with Cloud Build
+
