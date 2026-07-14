@@ -207,3 +207,11 @@ graph TB
 - 🔐 **User Authentication** - Secure login/signup system
 - 📦 **Order History** - Track past orders with detailed information
 
+### **Admin Features**
+- 📊 **Dashboard** - Real-time statistics and analytics
+- 📦 **Product Management** - CRUD operations with image upload
+- 📋 **Order Management** - View and update order status
+- 👥 **User Management** - Customer account oversight
+- 🔄 **Real-time Sync** - Changes reflect instantly across frontend
+- 📈 **Analytics** - Sales and performance metrics
+
