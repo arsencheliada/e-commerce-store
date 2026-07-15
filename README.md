@@ -232,3 +232,21 @@ graph TB
 - Docker and Docker Compose
 - Git
 
+### **Installation**
+
+1. **Clone the repository**
+```bash
+git clone https://github.com/arsencheliada-tech/E-commerce-Store-main.git
+cd E-commerce-Store-main
+```
+
+2. **Start the application**
+```bash
+docker-compose up -d --build
+```
+
+3. **Access the application**
+- Frontend: http://localhost:3000
+- Admin Panel: http://localhost:5030
+- API Docs: http://localhost:8000/docs
+
