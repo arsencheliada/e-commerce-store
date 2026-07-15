@@ -226,3 +226,9 @@ graph TB
 - ☁️ **Cloud Native** - Deployed on Google Cloud Run
 - 🔄 **CI/CD** - Automated deployments with Cloud Build
 
+## 🚀 **Quick Start**
+
+### **Prerequisites**
+- Docker and Docker Compose
+- Git
+
