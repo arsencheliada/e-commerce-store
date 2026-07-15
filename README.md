@@ -250,3 +250,13 @@ docker-compose up -d --build
 - Admin Panel: http://localhost:5030
 - API Docs: http://localhost:8000/docs
 
+### **Default Credentials**
+
+**Admin Account:**
+- Email: `admin@ecommerce.com`
+- Password: `admin123`
+
+**Test Customer:**
+- Email: `test@example.com`
+- Password: `test123`
+
