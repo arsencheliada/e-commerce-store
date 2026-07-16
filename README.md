@@ -322,3 +322,9 @@ CREATE TABLE order_items (
 - `POST /api/v1/auth/signup` - User registration
 - `GET /api/v1/auth/me` - Get current user
 
+### **Products**
+- `GET /api/v1/products` - List products (with pagination, search, filters)
+- `GET /api/v1/products/{id}` - Get product details
+- `GET /api/v1/products/featured` - Get featured products
+- `GET /api/v1/products/categories` - Get product categories
+
