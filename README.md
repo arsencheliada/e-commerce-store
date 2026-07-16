@@ -335,3 +335,8 @@ CREATE TABLE order_items (
 - `DELETE /api/v1/cart/remove` - Remove item from cart
 - `DELETE /api/v1/cart` - Clear cart
 
+### **Orders**
+- `GET /api/v1/orders` - Get user orders
+- `POST /api/v1/orders` - Create new order
+- `GET /api/v1/orders/{id}` - Get order details
+
