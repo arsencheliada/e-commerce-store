@@ -260,3 +260,58 @@ docker-compose up -d --build
 - Email: `test@example.com`
 - Password: `test123`
 
+## 📊 **Database Schema**
+
+```sql
+-- Users table
+CREATE TABLE users (
+    id VARCHAR PRIMARY KEY,
+    email VARCHAR UNIQUE,
+    name VARCHAR,
+    password_hash VARCHAR,
+    role VARCHAR DEFAULT 'customer',
+    created_at TIMESTAMP,
+    updated_at TIMESTAMP
+);
+
+-- Products table
+CREATE TABLE products (
+    id VARCHAR PRIMARY KEY,
+    name VARCHAR,
+    description TEXT,
+    price FLOAT,
+    category VARCHAR,
+    image_url VARCHAR,
+    stock INTEGER DEFAULT 0,
+    rating FLOAT DEFAULT 0.0,
+    created_at TIMESTAMP,
+    updated_at TIMESTAMP
+);
+
+-- Orders table
+CREATE TABLE orders (
+    id VARCHAR PRIMARY KEY,
+    user_id VARCHAR REFERENCES users(id),
+    status VARCHAR DEFAULT 'pending',
+    subtotal FLOAT,
+    tax FLOAT,
+    shipping FLOAT,
+    total FLOAT,
+    shipping_address JSON,
+    created_at TIMESTAMP,
+    updated_at TIMESTAMP
+);
+
+-- Order items table
+CREATE TABLE order_items (
+    id SERIAL PRIMARY KEY,
+    order_id VARCHAR REFERENCES orders(id),
+    product_id VARCHAR,
+    name VARCHAR,
+    price FLOAT,
+    quantity INTEGER,
+    subtotal FLOAT,
+    image_url VARCHAR
+);
+```
+
