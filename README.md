@@ -328,3 +328,10 @@ CREATE TABLE order_items (
 - `GET /api/v1/products/featured` - Get featured products
 - `GET /api/v1/products/categories` - Get product categories
 
+### **Cart**
+- `GET /api/v1/cart` - Get user cart
+- `POST /api/v1/cart/add` - Add item to cart
+- `PUT /api/v1/cart/update` - Update cart item
+- `DELETE /api/v1/cart/remove` - Remove item from cart
+- `DELETE /api/v1/cart` - Clear cart
+
