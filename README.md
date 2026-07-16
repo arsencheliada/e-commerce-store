@@ -315,3 +315,10 @@ CREATE TABLE order_items (
 );
 ```
 
+## 🔧 **API Endpoints**
+
+### **Authentication**
+- `POST /api/v1/auth/login` - User login
+- `POST /api/v1/auth/signup` - User registration
+- `GET /api/v1/auth/me` - Get current user
+
