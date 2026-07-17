@@ -340,3 +340,12 @@ CREATE TABLE order_items (
 - `POST /api/v1/orders` - Create new order
 - `GET /api/v1/orders/{id}` - Get order details
 
+### **Admin**
+- `GET /api/v1/admin/stats` - Get admin statistics
+- `GET /api/v1/admin/products` - Manage products
+- `POST /api/v1/admin/products` - Create product
+- `PUT /api/v1/admin/products/{id}` - Update product
+- `DELETE /api/v1/admin/products/{id}` - Delete product
+- `GET /api/v1/admin/orders` - Manage orders
+- `PUT /api/v1/admin/orders/{id}` - Update order
+
