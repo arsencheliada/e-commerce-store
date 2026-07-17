@@ -349,3 +349,12 @@ CREATE TABLE order_items (
 - `GET /api/v1/admin/orders` - Manage orders
 - `PUT /api/v1/admin/orders/{id}` - Update order
 
+### **File Upload**
+- `POST /api/v1/upload/image` - Upload product images to Google Cloud Storage
+
+### **Favorites**
+- `GET /api/v1/favorites` - Get user's favorite products
+- `POST /api/v1/favorites/{product_id}` - Add product to favorites
+- `DELETE /api/v1/favorites/{product_id}` - Remove product from favorites
+- `GET /api/v1/favorites/check/{product_id}` - Check if product is favorited
+
