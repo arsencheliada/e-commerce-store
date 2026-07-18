@@ -358,3 +358,16 @@ CREATE TABLE order_items (
 - `DELETE /api/v1/favorites/{product_id}` - Remove product from favorites
 - `GET /api/v1/favorites/check/{product_id}` - Check if product is favorited
 
+## 🔒 **Security Features**
+
+| Security Layer | Implementation | Status |
+|----------------|----------------|---------|
+| **Authentication** | JWT Tokens with expiration | ✅ |
+| **Authorization** | Role-based access control | ✅ |
+| **Password Security** | bcrypt hashing | ✅ |
+| **Input Validation** | Pydantic models | ✅ |
+| **CORS Protection** | Configured origins | ✅ |
+| **SQL Injection** | SQLAlchemy ORM | ✅ |
+| **XSS Protection** | React sanitization | ✅ |
+| **CSRF Protection** | SameSite cookies | ✅ |
+
