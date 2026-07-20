@@ -384,3 +384,15 @@ CREATE TABLE order_items (
 
 ## 🧪 **Testing**
 
+### **Backend API Testing**
+```bash
+# Test health endpoint
+curl http://localhost:8000/health
+
+# Test version endpoint
+curl http://localhost:8000/api/version
+
+# Test products endpoint
+curl http://localhost:8000/api/v1/products
+```
+
