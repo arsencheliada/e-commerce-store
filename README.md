@@ -396,3 +396,10 @@ curl http://localhost:8000/api/version
 curl http://localhost:8000/api/v1/products
 ```
 
+### **Frontend Testing**
+1. Navigate to http://localhost:3000
+2. Test product browsing and search
+3. Add items to cart and favorites
+4. Complete checkout process
+5. Test user authentication
+
