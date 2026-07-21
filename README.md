@@ -427,3 +427,25 @@ curl http://localhost:8000/api/v1/products
 - **Monitoring**: Cloud Logging and real-time health checks
 - **Scaling**: Auto-scaling from 0 to 10 instances based on traffic
 
+### **🏗️ Deployment Architecture**
+
+```mermaid
+graph TB
+    subgraph "Google Cloud Platform"
+        A[Customer Frontend<br/>Cloud Run]
+        B[Admin Frontend<br/>Cloud Run]
+        C[Backend API<br/>Cloud Run]
+        D[Cloud SQL<br/>PostgreSQL]
+        E[Cloud Storage<br/>Image Uploads]
+        F[Cloud Build<br/>CI/CD]
+    end
+    
+    A --> C
+    B --> C
+    C --> D
+    C --> E
+    F --> A
+    F --> B
+    F --> C
+```
+
