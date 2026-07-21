@@ -403,3 +403,12 @@ curl http://localhost:8000/api/v1/products
 4. Complete checkout process
 5. Test user authentication
 
+### **Admin Panel Testing**
+1. Navigate to http://localhost:5030
+2. Login with admin credentials
+3. Test product management (CRUD operations)
+4. Test order management and updates
+5. Verify real-time synchronization
+
+## 🚀 **Deployment**
+
