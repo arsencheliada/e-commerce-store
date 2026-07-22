@@ -466,3 +466,21 @@ CORS_ORIGINS=https://ecommerce-frontend-192614808954.us-central1.run.app,https:/
 REACT_APP_API_URL=https://ecommerce-backend-192614808954.us-central1.run.app
 ```
 
+### **🚀 Local Development Setup**
+
+1. **Clone the repository**
+```bash
+git clone https://github.com/arsencheliada-tech/E-commerce-Store-main.git
+cd E-commerce-Store-main
+```
+
+2. **Start with Docker Compose**
+```bash
+docker-compose up -d --build
+```
+
+3. **Access the application**
+- Frontend: http://localhost:3000
+- Admin Panel: http://localhost:5030
+- API Docs: http://localhost:8000/docs
+
