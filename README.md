@@ -492,3 +492,12 @@ docker-compose up -d --build
 4. Add tests if applicable
 5. Submit a pull request
 
+## 🙏 **Acknowledgments**
+
+- React team for the amazing framework
+- FastAPI team for the excellent Python web framework
+- Tailwind CSS for the utility-first CSS framework
+- PostgreSQL team for the robust database system
+
+---
+
