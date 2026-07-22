@@ -484,3 +484,11 @@ docker-compose up -d --build
 - Admin Panel: http://localhost:5030
 - API Docs: http://localhost:8000/docs
 
+## 🤝 **Contributing**
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
+
