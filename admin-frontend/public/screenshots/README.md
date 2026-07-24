@@ -11,3 +11,9 @@ Please add the following screenshots to showcase the admin interface:
 - `admin-orders.png` - Order management interface
 - `admin-login.png` - Admin login page
 
+## Screenshot Guidelines
+
+- Use high resolution (1920x1080 or higher)
+- Show the admin panel with sample data
+- Ensure screenshots are clear and professional
+- Consider showing different admin workflows
