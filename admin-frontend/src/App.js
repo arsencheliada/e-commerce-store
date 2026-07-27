@@ -26,3 +26,46 @@ function ProtectedRoute({ children }) {
   return children;
 }
 
+function AppContent() {
+  return (
+    <div className="min-h-screen bg-gray-100">
+      <Routes>
+        <Route path="/login" element={<AdminLogin />} />
+        <Route path="/" element={
+          <ProtectedRoute>
+            <AdminLayout>
+              <AdminDashboard />
+            </AdminLayout>
+          </ProtectedRoute>
+        } />
+        <Route path="/products" element={
+          <ProtectedRoute>
+            <AdminLayout>
+              <AdminProducts />
+            </AdminLayout>
+          </ProtectedRoute>
+        } />
+        <Route path="/orders" element={
+          <ProtectedRoute>
+            <AdminLayout>
+              <AdminOrders />
+            </AdminLayout>
+          </ProtectedRoute>
+        } />
+        <Route path="*" element={<Navigate to="/login" replace />} />
+      </Routes>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <AdminAuthProvider>
+      <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <AppContent />
+      </Router>
+    </AdminAuthProvider>
+  );
+}
+
+export default App;
