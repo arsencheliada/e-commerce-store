@@ -42,3 +42,29 @@ api.interceptors.response.use(
 );
 
 // Admin API endpoints
+export const endpoints = {
+  // Auth
+  auth: {
+    login: '/api/v1/auth/login',
+    me: '/api/v1/auth/me',
+    logout: '/api/v1/auth/logout',
+  },
+  
+  // Admin
+  admin: {
+    stats: '/api/v1/admin/stats',
+    products: {
+      list: '/api/v1/admin/products',
+      create: '/api/v1/admin/products',
+      update: (id) => `/api/v1/admin/products/${id}`,
+      delete: (id) => `/api/v1/admin/products/${id}`,
+    },
+    orders: {
+      list: '/api/v1/admin/orders',
+      detail: (id) => `/api/v1/admin/orders/${id}`,
+      updateStatus: (id) => `/api/v1/admin/orders/${id}`, // Use the main update endpoint
+    },
+  },
+};
+
+export { api };
