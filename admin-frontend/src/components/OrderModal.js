@@ -26,3 +26,28 @@ const OrderModal = ({ isOpen, onClose, order, onUpdate }) => {
     setError('');
   };
 
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError('');
+
+    try {
+      await onUpdate(order.id, formData);
+      onClose();
+    } catch (error) {
+      console.error('Error updating order:', error);
+      setError('Failed to update order. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleClose = () => {
+    setFormData({
+      status: '',
+      notes: ''
+    });
+    setError('');
+    onClose();
+  };
+
