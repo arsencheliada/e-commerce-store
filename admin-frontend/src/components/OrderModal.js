@@ -101,3 +101,54 @@ const OrderModal = ({ isOpen, onClose, order, onUpdate }) => {
               <div className="bg-gray-50 p-4 rounded-lg">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
+                    <p className="text-sm text-gray-500">Name</p>
+                    <p className="text-sm font-medium text-gray-900">{order?.user_name}</p>
+                  </div>
+                  <div>
+                    <p className="text-sm text-gray-500">Email</p>
+                    <p className="text-sm font-medium text-gray-900">{order?.user_email}</p>
+                  </div>
+                  <div>
+                    <p className="text-sm text-gray-500">Order Date</p>
+                    <p className="text-sm font-medium text-gray-900">
+                      {order?.created_at ? new Date(order.created_at).toLocaleDateString() : 'N/A'}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-sm text-gray-500">Order Total</p>
+                    <p className="text-sm font-medium text-gray-900">{formatPrice(order?.total || 0)}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Order Items */}
+            <div>
+              <h4 className="text-md font-medium text-gray-900 mb-3">Order Items</h4>
+              <div className="space-y-3">
+                {order?.items?.map((item, index) => (
+                  <div key={index} className="flex items-center space-x-4 p-3 bg-gray-50 rounded-lg">
+                    <div className="w-12 h-12 bg-gray-200 rounded flex items-center justify-center">
+                      {item.image_url ? (
+                        <img
+                          src={item.image_url}
+                          alt={item.name}
+                          className="w-full h-full object-cover rounded"
+                        />
+                      ) : (
+                        <span className="text-gray-400 text-xs">📦</span>
+                      )}
+                    </div>
+                    <div className="flex-1">
+                      <h5 className="font-medium text-gray-900">{item.name}</h5>
+                      <p className="text-sm text-gray-500">Qty: {item.quantity}</p>
+                    </div>
+                    <span className="font-medium text-gray-900">
+                      {formatPrice(item.subtotal)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Order Summary */}
