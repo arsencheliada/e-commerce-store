@@ -83,3 +83,30 @@ const ProductModal = ({ isOpen, onClose, onSave, product = null, isEdit = false 
     // Upload image
     setUploadingImage(true);
     try {
+      const formData = new FormData();
+      formData.append('file', file);
+
+      // Use the configured api instance for upload
+      // Don't set Content-Type header - axios will set it automatically with boundary for FormData
+      const response = await api.post('/api/v1/upload/image', formData);
+
+      // Use the full URL from the response, or construct it from the baseURL
+      const imageUrl = response.data.file_url.startsWith('http') 
+        ? response.data.file_url 
+        : `${api.defaults.baseURL}${response.data.file_url}`;
+      
+      setFormData(prev => ({
+        ...prev,
+        image_url: imageUrl
+      }));
+    } catch (error) {
+      console.error('Image upload failed:', error);
+      const errorMessage = error.response?.data?.detail || error.message || 'Upload failed';
+      setError(`Image upload failed: ${errorMessage}`);
+      setImageFile(null);
+      setImagePreview('');
+    } finally {
+      setUploadingImage(false);
+    }
+  };
+
