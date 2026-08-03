@@ -110,3 +110,36 @@ const ProductModal = ({ isOpen, onClose, onSave, product = null, isEdit = false 
     }
   };
 
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError('');
+
+    try {
+      // Validate form
+      if (!formData.name || !formData.description || !formData.price || !formData.category || !formData.stock) {
+        throw new Error('Please fill in all required fields');
+      }
+
+      if (isNaN(parseFloat(formData.price)) || parseFloat(formData.price) <= 0) {
+        throw new Error('Please enter a valid price');
+      }
+
+      if (isNaN(parseInt(formData.stock)) || parseInt(formData.stock) < 0) {
+        throw new Error('Please enter a valid stock quantity');
+      }
+
+      await onSave({
+        ...formData,
+        price: parseFloat(formData.price),
+        stock: parseInt(formData.stock)
+      });
+      
+      onClose();
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
