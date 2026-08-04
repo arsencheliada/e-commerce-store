@@ -143,3 +143,20 @@ const ProductModal = ({ isOpen, onClose, onSave, product = null, isEdit = false 
     }
   };
 
+  const handleClose = () => {
+    setFormData({
+      name: '',
+      description: '',
+      price: '',
+      category: '',
+      stock: '',
+      image_url: ''
+    });
+    setImageFile(null);
+    setImagePreview('');
+    setError('');
+    setLoading(false);
+    setUploadingImage(false);
+    onClose();
+  };
+
