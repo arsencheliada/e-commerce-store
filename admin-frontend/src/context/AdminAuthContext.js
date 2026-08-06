@@ -12,3 +12,17 @@ export const useAdminAuth = () => {
 };
 
 export const AdminAuthProvider = ({ children }) => {
+  const [admin, setAdmin] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    // Check if admin is already logged in
+    const token = localStorage.getItem('admin_token');
+    if (token) {
+      checkAdminStatus();
+    } else {
+      setLoading(false);
+    }
+  }, []);
+
