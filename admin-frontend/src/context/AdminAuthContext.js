@@ -26,3 +26,26 @@ export const AdminAuthProvider = ({ children }) => {
     }
   }, []);
 
+  const checkAdminStatus = async () => {
+    try {
+      const response = await api.get(endpoints.auth.me);
+      const userData = response.data;
+      
+      // Check if user has admin role
+      if (userData.role !== 'admin') {
+        localStorage.removeItem('admin_token');
+        setAdmin(null);
+        setError('Access denied. Admin privileges required.');
+      } else {
+        setAdmin(userData);
+        setError(null);
+      }
+    } catch (error) {
+      console.error('Admin auth check failed:', error);
+      localStorage.removeItem('admin_token');
+      setAdmin(null);
+    } finally {
+      setLoading(false);
+    }
+  };
+
