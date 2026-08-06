@@ -49,3 +49,20 @@ export const AdminAuthProvider = ({ children }) => {
     }
   };
 
+  const login = async (email, password) => {
+    try {
+      const response = await api.post(endpoints.auth.login, { email, password });
+      const { access_token, ...userData } = response.data;
+      
+      // Check if user has admin role
+      if (userData.role !== 'admin') {
+        setError('Access denied. Admin privileges required.');
+        return { success: false, error: 'Admin privileges required' };
+      }
+      
+      localStorage.setItem('admin_token', access_token);
+      setAdmin(userData);
+      setError(null);
+      
+      return { success: true };
+    } catch (error) {
