@@ -66,3 +66,19 @@ export const AdminAuthProvider = ({ children }) => {
       
       return { success: true };
     } catch (error) {
+      const errorMessage = error.response?.data?.detail || 'Login failed';
+      setError(errorMessage);
+      return { success: false, error: errorMessage };
+    }
+  };
+
+  const logout = () => {
+    localStorage.removeItem('admin_token');
+    setAdmin(null);
+    setError(null);
+  };
+
+  const clearError = () => {
+    setError(null);
+  };
+
