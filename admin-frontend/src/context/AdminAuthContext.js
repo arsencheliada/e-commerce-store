@@ -82,3 +82,18 @@ export const AdminAuthProvider = ({ children }) => {
     setError(null);
   };
 
+  const value = {
+    admin,
+    loading,
+    error,
+    login,
+    logout,
+    clearError
+  };
+
+  return (
+    <AdminAuthContext.Provider value={value}>
+      {children}
+    </AdminAuthContext.Provider>
+  );
+};
