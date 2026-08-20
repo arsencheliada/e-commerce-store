@@ -48,3 +48,19 @@ const AdminOrders = () => {
     }
   };
 
+  const handleStatusFilter = (status) => {
+    setStatusFilter(status);
+  };
+
+  const handleViewOrder = (order) => {
+    setSelectedOrder(order);
+    setIsModalOpen(true);
+  };
+
+  const handleUpdateOrder = async (orderId, updateData) => {
+    try {
+      await api.put(endpoints.admin.orders.updateStatus(orderId), updateData);
+      alert('Order updated successfully!');
+      fetchOrders(); // Refresh the list
+    } catch (error) {
+      console.error('Error updating order:', error);
