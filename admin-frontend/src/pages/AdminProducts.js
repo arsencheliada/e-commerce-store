@@ -14,3 +14,24 @@ const AdminProducts = () => {
     fetchProducts();
   }, []);
 
+  const fetchProducts = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      
+      // Fetch all products by setting a high limit (1000 should be enough for most stores)
+      const response = await api.get(endpoints.admin.products.list, {
+        params: {
+          page: 1,
+          limit: 1000  // Fetch up to 1000 products
+        }
+      });
+      setProducts(response.data || []);
+    } catch (error) {
+      console.error('Failed to fetch products:', error);
+      setError('Failed to load products. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
