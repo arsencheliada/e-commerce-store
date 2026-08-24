@@ -39,3 +39,17 @@ class Settings(BaseSettings):
         ]
     )
     
+    @model_validator(mode='after')
+    def parse_cors_origins(self):
+        """Parse CORS_ORIGINS from environment variable and merge with defaults"""
+        cors_env = os.getenv("CORS_ORIGINS", "")
+        if cors_env:
+            # Parse comma-separated string
+            origins = [origin.strip() for origin in cors_env.split(",") if origin.strip()]
+            # Merge with defaults to avoid breaking existing deployments
+            self.allowed_origins = list(set(self.allowed_origins + origins))
+        return self
+    
+    # Redis - reads from REDIS_URL environment variable
+    redis_url: str = os.getenv("REDIS_URL", "redis://localhost:6379")
+    
