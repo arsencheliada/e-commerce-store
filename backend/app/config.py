@@ -53,3 +53,29 @@ class Settings(BaseSettings):
     # Redis - reads from REDIS_URL environment variable
     redis_url: str = os.getenv("REDIS_URL", "redis://localhost:6379")
     
+    class Config:
+        env_file = ".env"
+        case_sensitive = False
+
+# Create settings instance
+settings = Settings()
+
+# Database configuration
+DATABASE_CONFIG = {
+    "url": settings.database_url,
+    "echo": settings.debug,
+}
+
+# JWT configuration
+JWT_CONFIG = {
+    "secret_key": settings.secret_key,
+    "algorithm": settings.algorithm,
+    "access_token_expire_minutes": settings.access_token_expire_minutes,
+}
+
+# API configuration
+API_CONFIG = {
+    "ecommerce_api_url": settings.ecommerce_api_url,
+    "ecommerce_api_key": settings.ecommerce_api_key,
+}
+
