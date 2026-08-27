@@ -58,3 +58,15 @@ def get_db():
     finally:
         db.close()
 
+def create_tables():
+    """Create all tables"""
+    if engine is None:
+        print("⚠️ Warning: Database engine not available, skipping table creation", flush=True)
+        return
+    try:
+        Base.metadata.create_all(bind=engine)
+        print("✅ Database tables created successfully", flush=True)
+    except Exception as e:
+        print(f"⚠️ Warning: Could not create tables: {e}", flush=True)
+        # Don't raise - allow app to start without database
+
