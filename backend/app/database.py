@@ -70,3 +70,43 @@ def create_tables():
         print(f"⚠️ Warning: Could not create tables: {e}", flush=True)
         # Don't raise - allow app to start without database
 
+def init_db():
+    """Initialize database with sample data - non-blocking"""
+    if engine is None or SessionLocal is None:
+        print("⚠️ Warning: Database not configured, skipping initialization", flush=True)
+        return
+    
+    try:
+        create_tables()
+    except Exception as e:
+        print(f"⚠️ Warning: Table creation failed: {e}", flush=True)
+        return  # Don't block startup
+    
+    try:
+        # Import here to avoid circular imports
+        from app.routers.products import mock_products
+        from passlib.context import CryptContext
+        
+        pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+        
+        db = SessionLocal()
+        
+        try:
+            # Check if data already exists
+            from app.models import Product, User
+            
+            if db.query(Product).count() == 0:
+                # Add sample products
+                for product_data in mock_products:
+                    product = Product(
+                        id=product_data["id"],
+                        name=product_data["name"],
+                        description=product_data["description"],
+                        price=product_data["price"],
+                        category=product_data["category"],
+                        image_url=product_data["image_url"],
+                        stock=product_data["stock"],
+                        rating=product_data["rating"]
+                    )
+                    db.add(product)
+            
