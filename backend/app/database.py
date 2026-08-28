@@ -110,3 +110,36 @@ def init_db():
                     )
                     db.add(product)
             
+            if db.query(User).count() == 0:
+                # Add sample users with hashed passwords
+                sample_users = [
+                    {
+                        "id": "admin_1",
+                        "email": "admin@ecommerce.com",
+                        "name": "Admin User",
+                        "password": "admin123",
+                        "role": "admin"
+                    },
+                    {
+                        "id": "user_1", 
+                        "email": "test@example.com",
+                        "name": "Test User",
+                        "password": "password",
+                        "role": "customer"
+                    }
+                ]
+                
+                for user_data in sample_users:
+                    try:
+                        # Ensure password is a string
+                        password_str = str(user_data["password"])
+                        # Truncate to 72 bytes if needed (bcrypt limit)
+                        # Convert to bytes, truncate, then back to string
+                        password_bytes = password_str.encode('utf-8')
+                        if len(password_bytes) > 72:
+                            password_bytes = password_bytes[:72]
+                            password_str = password_bytes.decode('utf-8', errors='ignore')
+                        
+                        # Hash the password - ensure it's not longer than 72 bytes
+                        # Double-check byte length before hashing
+                        password_bytes_check = password_str.encode('utf-8')
