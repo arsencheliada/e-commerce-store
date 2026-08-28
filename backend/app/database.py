@@ -143,3 +143,28 @@ def init_db():
                         # Hash the password - ensure it's not longer than 72 bytes
                         # Double-check byte length before hashing
                         password_bytes_check = password_str.encode('utf-8')
+                        if len(password_bytes_check) > 72:
+                            password_str = password_bytes_check[:72].decode('utf-8', errors='ignore')
+                        
+                        # Hash the password
+                        password_hash = pwd_context.hash(password_str)
+                        
+                        user = User(
+                            id=user_data["id"],
+                            email=user_data["email"],
+                            name=user_data["name"],
+                            password_hash=password_hash,
+                            role=user_data["role"]
+                        )
+                        db.add(user)
+                        print(f"✅ User '{user_data['email']}' added.", flush=True)
+                    except ValueError as ve:
+                        # Handle bcrypt password length error specifically
+                        if "password cannot be longer than 72 bytes" in str(ve):
+                            print(f"⚠️ Password for {user_data['email']} too long, skipping...", flush=True)
+                        else:
+                            print(f"❌ Error adding user '{user_data['email']}': {ve}", flush=True)
+                            import traceback
+                            traceback.print_exc()
+                        # Continue with next user
+                        continue
