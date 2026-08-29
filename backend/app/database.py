@@ -168,3 +168,25 @@ def init_db():
                             traceback.print_exc()
                         # Continue with next user
                         continue
+                    except Exception as e:
+                        print(f"❌ Error adding user '{user_data['email']}': {e}", flush=True)
+                        import traceback
+                        traceback.print_exc()
+                        # Continue with next user
+                        continue
+            
+            db.commit()
+            print("✅ Database initialized with sample data", flush=True)
+            
+        except Exception as e:
+            print(f"❌ Error initializing database: {e}", flush=True)
+            import traceback
+            traceback.print_exc()
+            db.rollback()
+        finally:
+            db.close()
+    except Exception as e:
+        print(f"⚠️ Warning: Database initialization failed: {e}", flush=True)
+        import traceback
+        traceback.print_exc()
+        # Don't raise - allow app to start
