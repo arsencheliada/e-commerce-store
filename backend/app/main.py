@@ -43,3 +43,31 @@ except Exception as e:
 try:
     from app.config import JWT_CONFIG
     print("✅ JWT config available", flush=True)
+except Exception as e:
+    print(f"⚠️ Warning: JWT config not available: {e}", flush=True)
+
+try:
+    from app.models import User, Product, Order
+    print("✅ Models available", flush=True)
+except Exception as e:
+    print(f"⚠️ Warning: Models not available: {e}", flush=True)
+
+# Now import routers
+for router_name in router_names:
+    try:
+        print(f"🔍 Attempting to import router '{router_name}'...", flush=True)
+        router_module = __import__(f'app.routers.{router_name}', fromlist=[router_name])
+        router_obj = getattr(router_module, 'router', None)
+        if router_obj:
+            routers[router_name] = router_obj
+            print(f"✅ Router '{router_name}' imported and registered successfully", flush=True)
+        else:
+            print(f"⚠️ Warning: Router '{router_name}' module found but no 'router' attribute", flush=True)
+            routers[router_name] = None
+    except Exception as e:
+        print(f"❌ ERROR: Router '{router_name}' failed to import: {e}", flush=True)
+        import traceback
+        traceback.print_exc()
+        routers[router_name] = None
+
+# Application lifespan - CRITICAL: Must be fast and never block
