@@ -71,3 +71,17 @@ for router_name in router_names:
         routers[router_name] = None
 
 # Application lifespan - CRITICAL: Must be fast and never block
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Startup - mark ready IMMEDIATELY
+    import sys
+    print("🚀 Starting E-commerce Store Backend...", flush=True)
+    print(f"📦 Python version: {sys.version}", flush=True)
+    print(f"🌐 PORT environment variable: {os.getenv('PORT', 'not set')}", flush=True)
+    
+    # CRITICAL: Yield immediately - server MUST be ready NOW
+    print("✅ Application startup complete - server is ready!", flush=True)
+    yield
+    
+    # Initialize database in background AFTER server is ready
+    if init_db:
