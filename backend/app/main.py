@@ -132,3 +132,28 @@ app.add_middleware(HTTPSRedirectMiddleware)
 print("🌐 Configuring CORS middleware - ALLOWING ALL ORIGINS (temporary)", flush=True)
 print(f"🌐 CORS_ORIGINS env var: {os.getenv('CORS_ORIGINS', 'not set')}", flush=True)
 
+try:
+    # FORCE ALLOW ALL ORIGINS - this fixes the CORS blocking issue immediately
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["*"],  # Allow all origins
+        allow_credentials=False,  # Can't use credentials with wildcard (FastAPI requirement)
+        allow_methods=["*"],  # Allow all HTTP methods
+        allow_headers=["*"],  # Allow all headers
+        expose_headers=["*"],  # Expose all headers
+    )
+    print("✅ CORS middleware configured - ALLOWING ALL ORIGINS", flush=True)
+except Exception as e:
+    print(f"❌ CRITICAL: CORS middleware setup failed: {e}", flush=True)
+    import traceback
+    traceback.print_exc()
+    # Even if setup fails, try to add it anyway
+    try:
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=["*"],
+            allow_credentials=False,
+            allow_methods=["*"],
+            allow_headers=["*"],
+        )
+        print("✅ CORS middleware added via fallback", flush=True)
