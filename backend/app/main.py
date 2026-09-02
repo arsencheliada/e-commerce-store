@@ -85,3 +85,18 @@ async def lifespan(app: FastAPI):
     
     # Initialize database in background AFTER server is ready
     if init_db:
+        def init_db_background():
+            try:
+                print("📊 Initializing database in background...", flush=True)
+                init_db()
+            except Exception as e:
+                print(f"⚠️ Warning: Database initialization failed: {e}", flush=True)
+        
+        import threading
+        db_thread = threading.Thread(target=init_db_background, daemon=True)
+        db_thread.start()
+    
+    # Shutdown
+    print("🛑 Shutting down E-commerce Store Backend...", flush=True)
+
+# Middleware to ensure HTTPS redirects use HTTPS (for Cloud Run)
