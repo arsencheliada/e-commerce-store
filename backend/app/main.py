@@ -157,3 +157,41 @@ except Exception as e:
             allow_headers=["*"],
         )
         print("✅ CORS middleware added via fallback", flush=True)
+    except Exception as e2:
+        print(f"❌ CRITICAL: Even fallback CORS setup failed: {e2}", flush=True)
+
+# Add trusted host middleware
+app.add_middleware(
+    TrustedHostMiddleware,
+    allowed_hosts=["*"]  # Configure appropriately for production
+)
+
+# Include routers individually - register each one separately so failures don't break others
+router_configs = [
+    ("auth", "/api/v1/auth", "Authentication"),
+    ("products", "/api/v1/products", "Products"),
+    ("cart", "/api/v1/cart", "Cart"),
+    ("orders", "/api/v1/orders", "Orders"),
+    ("admin", "/api/v1/admin", "Admin"),
+    ("upload", "/api/v1/upload", "Upload"),
+    ("favorites", "/api/v1/favorites", "Favorites"),
+]
+
+registered_count = 0
+for router_name, prefix, tag in router_configs:
+    if routers.get(router_name):
+        try:
+            app.include_router(routers[router_name], prefix=prefix, tags=[tag])
+            print(f"✅ Router '{router_name}' registered at {prefix}", flush=True)
+            registered_count += 1
+        except Exception as e:
+            print(f"⚠️ Warning: Failed to register router '{router_name}': {e}", flush=True)
+            import traceback
+            traceback.print_exc()
+    else:
+        print(f"⚠️ Warning: Router '{router_name}' not available, skipping", flush=True)
+
+print(f"✅ Registered {registered_count}/{len(router_configs)} routers successfully", flush=True)
+
+# Route to serve images from GCS for /uploads/{filename} requests
+# This handles cases where products have relative /uploads/ URLs but files are in GCS
