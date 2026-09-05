@@ -195,3 +195,31 @@ print(f"✅ Registered {registered_count}/{len(router_configs)} routers successf
 
 # Route to serve images from GCS for /uploads/{filename} requests
 # This handles cases where products have relative /uploads/ URLs but files are in GCS
+@app.get("/uploads/{filename:path}")
+async def serve_upload_from_gcs(filename: str):
+    """Serve uploaded images from GCS when requested via /uploads/ path"""
+    try:
+        GCS_BUCKET_NAME = os.getenv("GCS_BUCKET_NAME", "")
+        if not GCS_BUCKET_NAME:
+            # If GCS not configured, try local filesystem fallback
+            file_path = os.path.join("uploads", filename)
+            if os.path.exists(file_path):
+                from fastapi.responses import FileResponse
+                return FileResponse(file_path)
+            raise HTTPException(status_code=404, detail="Image not found")
+        
+        # Serve from GCS
+        from google.cloud import storage
+        from fastapi.responses import RedirectResponse
+        
+        client = storage.Client()
+        bucket = client.bucket(GCS_BUCKET_NAME)
+        blob = bucket.blob(f"uploads/{filename}")
+        
+        # Check if blob exists
+        if not blob.exists():
+            raise HTTPException(status_code=404, detail="Image not found in storage")
+        
+        # Try to get public URL first
+        try:
+            blob.reload()
