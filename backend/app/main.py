@@ -250,3 +250,12 @@ if os.path.exists("uploads"):
         print(f"⚠️ Warning: Could not mount static files: {e}", flush=True)
 
 # Health check endpoint
+@app.get("/health")
+async def health_check():
+    return {
+        "status": "healthy",
+        "service": "ecommerce-store-backend",
+        "version": "1.0.0"
+    }
+
+# Database initialization endpoint
