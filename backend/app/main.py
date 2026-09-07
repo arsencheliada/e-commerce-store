@@ -223,3 +223,30 @@ async def serve_upload_from_gcs(filename: str):
         # Try to get public URL first
         try:
             blob.reload()
+            if blob.public_url:
+                return RedirectResponse(url=blob.public_url, status_code=302)
+        except:
+            pass
+        
+        # If not public, generate signed URL
+        from datetime import timedelta
+        signed_url = blob.generate_signed_url(
+            expiration=timedelta(days=365),
+            method='GET'
+        )
+        return RedirectResponse(url=signed_url, status_code=302)
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        print(f"❌ Error serving image from GCS: {e}", flush=True)
+        raise HTTPException(status_code=500, detail=f"Failed to serve image: {str(e)}")
+
+# Mount static files for uploads (fallback for local development)
+if os.path.exists("uploads"):
+    try:
+        app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
+    except Exception as e:
+        print(f"⚠️ Warning: Could not mount static files: {e}", flush=True)
+
+# Health check endpoint
