@@ -287,3 +287,13 @@ async def initialize_database():
         raise HTTPException(status_code=500, detail=error_msg)
 
 # CORS test endpoint
+@app.get("/api/v1/cors-test")
+async def cors_test():
+    """Test endpoint to verify CORS is working"""
+    return {
+        "status": "ok",
+        "message": "CORS is configured correctly",
+        "allowed_origins": getattr(settings, 'allowed_origins', [])
+    }
+
+# API version endpoint
