@@ -297,3 +297,13 @@ async def cors_test():
     }
 
 # API version endpoint
+@app.get("/api/version")
+async def api_version():
+    return {
+        "api_version": "v1",
+        "current_version": "1.0.0",
+        "supported_versions": ["v1"],
+        "deprecated_versions": []
+    }
+
+# Root endpoint
