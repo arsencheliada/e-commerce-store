@@ -307,3 +307,22 @@ async def api_version():
     }
 
 # Root endpoint
+@app.get("/")
+async def root():
+    return {
+        "message": "Welcome to E-commerce Store API",
+        "version": "1.0.0",
+        "api_version": "v1",
+        "docs": "/docs",
+        "health": "/health",
+        "version_info": "/api/version"
+    }
+
+if __name__ == "__main__":
+    uvicorn.run(
+        "app.main:app",
+        host=settings.host,
+        port=settings.port,
+        reload=settings.debug
+    )
+
