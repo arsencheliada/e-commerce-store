@@ -20,3 +20,17 @@ class User(Base):
     orders = relationship("Order", back_populates="user")
     cart_items = relationship("CartItem", back_populates="user")
 
+class Product(Base):
+    __tablename__ = "products"
+    
+    id = Column(String, primary_key=True)
+    name = Column(String, index=True)
+    description = Column(Text)
+    price = Column(Float)
+    category = Column(String, index=True)
+    image_url = Column(String)
+    stock = Column(Integer, default=0)
+    rating = Column(Float, default=0.0)
+    created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
