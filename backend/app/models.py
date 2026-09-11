@@ -52,3 +52,18 @@ class Order(Base):
     user = relationship("User", back_populates="orders")
     items = relationship("OrderItem", back_populates="order")
 
+class OrderItem(Base):
+    __tablename__ = "order_items"
+    
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    order_id = Column(String, ForeignKey("orders.id"))
+    product_id = Column(String)
+    name = Column(String)
+    price = Column(Float)
+    quantity = Column(Integer)
+    subtotal = Column(Float)
+    image_url = Column(String)
+    
+    # Relationships
+    order = relationship("Order", back_populates="items")
+
