@@ -67,3 +67,20 @@ class OrderItem(Base):
     # Relationships
     order = relationship("Order", back_populates="items")
 
+class CartItem(Base):
+    __tablename__ = "cart_items"
+    
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    user_id = Column(String, ForeignKey("users.id"))
+    product_id = Column(String)
+    name = Column(String)
+    price = Column(Float)
+    quantity = Column(Integer)
+    subtotal = Column(Float)
+    image_url = Column(String)
+    created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    
+    # Relationships
+    user = relationship("User", back_populates="cart_items")
+
