@@ -34,3 +34,21 @@ class Product(Base):
     created_at = Column(DateTime, default=datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
+class Order(Base):
+    __tablename__ = "orders"
+    
+    id = Column(String, primary_key=True)
+    user_id = Column(String, ForeignKey("users.id"))
+    status = Column(String, default="pending")
+    subtotal = Column(Float)
+    tax = Column(Float)
+    shipping = Column(Float)
+    total = Column(Float)
+    shipping_address = Column(JSON)
+    created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    
+    # Relationships
+    user = relationship("User", back_populates="orders")
+    items = relationship("OrderItem", back_populates="order")
+
