@@ -28,3 +28,20 @@ class ProductUpdate(BaseModel):
     image_url: Optional[str] = None
     stock: Optional[int] = None
 
+class OrderStatusUpdate(BaseModel):
+    status: str
+
+class AdminStats(BaseModel):
+    total_products: int
+    total_orders: int
+    total_revenue: float
+    pending_orders: int
+    low_stock_products: int
+
+# Import real product data
+from app.routers.products import mock_products
+from app.routers.orders import orders_db
+
+# Initialize admin data with real products
+admin_products = mock_products.copy()
+
