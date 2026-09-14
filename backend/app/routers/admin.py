@@ -45,3 +45,11 @@ from app.routers.orders import orders_db
 # Initialize admin data with real products
 admin_products = mock_products.copy()
 
+def check_admin_role(user_id: str, db: Session) -> bool:
+    """Check if user has admin role"""
+    user = db.query(UserModel).filter(UserModel.id == user_id).first()
+    return user and user.role == "admin"
+
+# Import the shared normalization function from products router
+from app.routers.products import _normalize_image_url
+
