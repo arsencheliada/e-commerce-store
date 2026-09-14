@@ -20,3 +20,11 @@ class ProductCreate(BaseModel):
     image_url: str
     stock: int
 
+class ProductUpdate(BaseModel):
+    name: Optional[str] = None
+    description: Optional[str] = None
+    price: Optional[float] = None
+    category: Optional[str] = None
+    image_url: Optional[str] = None
+    stock: Optional[int] = None
+
