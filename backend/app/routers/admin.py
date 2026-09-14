@@ -80,3 +80,38 @@ async def get_admin_stats(current_user_id: str = Depends(verify_token), db: Sess
         raise HTTPException(status_code=500, detail=str(e))
 
 # Product Management
+@router.post("/products", response_model=dict)
+async def create_product(
+    product: ProductCreate,
+    current_user_id: str = Depends(verify_token),
+    db: Session = Depends(get_db)
+):
+    """Create a new product"""
+    if not check_admin_role(current_user_id, db):
+        raise HTTPException(status_code=403, detail="Admin access required")
+    
+    try:
+        # Generate unique product ID
+        product_id = f"prod_{int(datetime.now().timestamp())}"
+        
+        # Create product in database
+        db_product = ProductModel(
+            id=product_id,
+            name=product.name,
+            description=product.description,
+            price=product.price,
+            category=product.category,
+            image_url=product.image_url,
+            stock=product.stock,
+            rating=0.0
+        )
+        
+        db.add(db_product)
+        db.commit()
+        db.refresh(db_product)
+        
+        return {"message": "Product created successfully", "product_id": product_id}
+    except Exception as e:
+        db.rollback()
+        raise HTTPException(status_code=500, detail=str(e))
+
