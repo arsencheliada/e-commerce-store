@@ -53,3 +53,30 @@ def check_admin_role(user_id: str, db: Session) -> bool:
 # Import the shared normalization function from products router
 from app.routers.products import _normalize_image_url
 
+@router.get("/stats", response_model=AdminStats)
+async def get_admin_stats(current_user_id: str = Depends(verify_token), db: Session = Depends(get_db)):
+    """Get admin dashboard statistics"""
+    if not check_admin_role(current_user_id, db):
+        raise HTTPException(status_code=403, detail="Admin access required")
+    
+    try:
+        # Get real stats from database
+        total_products = db.query(ProductModel).count()
+        total_orders = db.query(OrderModel).count()
+        total_revenue = db.query(OrderModel).with_entities(OrderModel.total).all()
+        total_revenue = sum([order.total for order in total_revenue]) if total_revenue else 0
+        pending_orders = db.query(OrderModel).filter(OrderModel.status == "pending").count()
+        low_stock_products = db.query(ProductModel).filter(ProductModel.stock < 10).count()
+        
+        stats = AdminStats(
+            total_products=total_products,
+            total_orders=total_orders,
+            total_revenue=total_revenue,
+            pending_orders=pending_orders,
+            low_stock_products=low_stock_products
+        )
+        return stats
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+# Product Management
