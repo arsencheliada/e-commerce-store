@@ -115,3 +115,45 @@ async def create_product(
         db.rollback()
         raise HTTPException(status_code=500, detail=str(e))
 
+@router.get("/products", response_model=List[dict])
+async def get_admin_products(
+    request: Request,
+    current_user_id: str = Depends(verify_token),
+    page: int = 1,
+    limit: int = 1000,  # Increased default limit to 1000 to show all products
+    db: Session = Depends(get_db)
+):
+    """Get all products for admin management"""
+    if not check_admin_role(current_user_id, db):
+        raise HTTPException(status_code=403, detail="Admin access required")
+    
+    try:
+        # Get products from database
+        # If limit is very high (>= 1000), fetch all products without pagination
+        if limit >= 1000:
+            db_products = db.query(ProductModel).order_by(ProductModel.created_at.desc()).all()
+        else:
+            offset = (page - 1) * limit
+            db_products = db.query(ProductModel).order_by(ProductModel.created_at.desc()).offset(offset).limit(limit).all()
+        
+        # Convert to admin format
+        products = []
+        for db_product in db_products:
+            product = {
+                "id": db_product.id,
+                "name": db_product.name,
+                "description": db_product.description,
+                "price": db_product.price,
+                "category": db_product.category,
+                "image_url": _normalize_image_url(db_product.image_url, request),
+                "stock": db_product.stock,
+                "rating": db_product.rating,
+                "created_at": db_product.created_at.isoformat(),
+                "updated_at": db_product.updated_at.isoformat()
+            }
+            products.append(product)
+        
+        return products
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
