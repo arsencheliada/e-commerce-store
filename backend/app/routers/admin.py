@@ -245,3 +245,36 @@ async def get_admin_orders(
             
             # Get product details for each item
             items_with_details = []
+            for item in order_items:
+                product = db.query(ProductModel).filter(ProductModel.id == item.product_id).first()
+                items_with_details.append({
+                    "product_id": item.product_id,
+                    "name": item.name,
+                    "quantity": item.quantity,
+                    "price": item.price,
+                    "subtotal": item.price * item.quantity,
+                    "image_url": product.image_url if product else None
+                })
+            
+            admin_order = {
+                "id": order.id,
+                "user_id": order.user_id,
+                "user_email": user.email if user else "Unknown",
+                "user_name": user.name if user else "Unknown User",
+                "items": items_with_details,
+                "total": order.total,
+                "subtotal": order.subtotal,
+                "tax": order.tax,
+                "shipping": order.shipping,
+                "status": order.status,
+                "shipping_address": order.shipping_address,
+                "notes": order.shipping_address,  # Using shipping_address as notes for now
+                "created_at": order.created_at.isoformat(),
+                "updated_at": order.updated_at.isoformat()
+            }
+            admin_orders_list.append(admin_order)
+        
+        return admin_orders_list
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
