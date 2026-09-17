@@ -157,3 +157,34 @@ async def get_admin_products(
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+@router.put("/products/{product_id}")
+async def update_product(
+    product_id: str,
+    product_update: ProductUpdate,
+    current_user_id: str = Depends(verify_token),
+    db: Session = Depends(get_db)
+):
+    """Update product information"""
+    if not check_admin_role(current_user_id, db):
+        raise HTTPException(status_code=403, detail="Admin access required")
+    
+    try:
+        # Find product in database
+        db_product = db.query(ProductModel).filter(ProductModel.id == product_id).first()
+        if not db_product:
+            raise HTTPException(status_code=404, detail="Product not found")
+        
+        # Update fields
+        update_data = product_update.dict(exclude_unset=True)
+        for field, value in update_data.items():
+            setattr(db_product, field, value)
+        
+        db_product.updated_at = datetime.now()
+        db.commit()
+        db.refresh(db_product)
+        
+        return {"message": "Product updated successfully"}
+    except Exception as e:
+        db.rollback()
+        raise HTTPException(status_code=500, detail=str(e))
+
