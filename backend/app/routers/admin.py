@@ -214,3 +214,34 @@ async def delete_product(
         raise HTTPException(status_code=500, detail=str(e))
 
 # Order Management
+@router.get("/orders", response_model=List[dict])
+async def get_admin_orders(
+    current_user_id: str = Depends(verify_token),
+    page: int = 1,
+    limit: int = 20,
+    status: Optional[str] = None,
+    db: Session = Depends(get_db)
+):
+    """Get all orders for admin management"""
+    if not check_admin_role(current_user_id, db):
+        raise HTTPException(status_code=403, detail="Admin access required")
+    
+    try:
+        # Get orders from database
+        query = db.query(OrderModel)
+        if status:
+            query = query.filter(OrderModel.status == status)
+        
+        orders = query.offset((page - 1) * limit).limit(limit).all()
+        
+        # Convert orders to admin format
+        admin_orders_list = []
+        for order in orders:
+            # Get user info for the order
+            user = db.query(UserModel).filter(UserModel.id == order.user_id).first()
+            
+            # Get order items with product details
+            order_items = db.query(OrderItemModel).filter(OrderItemModel.order_id == order.id).all()
+            
+            # Get product details for each item
+            items_with_details = []
