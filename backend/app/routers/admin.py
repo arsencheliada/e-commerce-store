@@ -278,3 +278,7 @@ async def get_admin_orders(
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+class OrderUpdate(BaseModel):
+    status: Optional[str] = None
+    notes: Optional[str] = None
+
