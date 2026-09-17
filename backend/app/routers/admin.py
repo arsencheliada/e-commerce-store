@@ -282,3 +282,43 @@ class OrderUpdate(BaseModel):
     status: Optional[str] = None
     notes: Optional[str] = None
 
+@router.put("/orders/{order_id}")
+async def update_order(
+    order_id: str,
+    order_update: OrderUpdate,
+    current_user_id: str = Depends(verify_token),
+    db: Session = Depends(get_db)
+):
+    """Update order details"""
+    if not check_admin_role(current_user_id, db):
+        raise HTTPException(status_code=403, detail="Admin access required")
+    
+    try:
+        # Get order from database
+        order = db.query(OrderModel).filter(OrderModel.id == order_id).first()
+        if not order:
+            raise HTTPException(status_code=404, detail="Order not found")
+        
+        # Update order fields
+        update_data = order_update.dict(exclude_unset=True)
+        if "status" in update_data:
+            order.status = update_data["status"]
+        if "notes" in update_data:
+            # Store notes in shipping_address field for now (could add notes field to model later)
+            order.shipping_address = update_data["notes"]
+        
+        order.updated_at = datetime.now()
+        
+        db.commit()
+        db.refresh(order)
+        
+        return {"message": "Order updated successfully"}
+    except HTTPException:
+        raise
+    except Exception as e:
+        db.rollback()
+        import traceback
+        error_detail = f"Failed to update order: {str(e)}\n{traceback.format_exc()}"
+        print(f"❌ Error in update_order: {error_detail}", flush=True)
+        raise HTTPException(status_code=500, detail=f"Failed to update order: {str(e)}")
+
