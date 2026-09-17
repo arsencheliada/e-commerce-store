@@ -188,3 +188,29 @@ async def update_product(
         db.rollback()
         raise HTTPException(status_code=500, detail=str(e))
 
+@router.delete("/products/{product_id}")
+async def delete_product(
+    product_id: str,
+    current_user_id: str = Depends(verify_token),
+    db: Session = Depends(get_db)
+):
+    """Delete a product"""
+    if not check_admin_role(current_user_id, db):
+        raise HTTPException(status_code=403, detail="Admin access required")
+    
+    try:
+        # Find product in database
+        db_product = db.query(ProductModel).filter(ProductModel.id == product_id).first()
+        if not db_product:
+            raise HTTPException(status_code=404, detail="Product not found")
+        
+        # Delete product
+        db.delete(db_product)
+        db.commit()
+        
+        return {"message": "Product deleted successfully"}
+    except Exception as e:
+        db.rollback()
+        raise HTTPException(status_code=500, detail=str(e))
+
+# Order Management
