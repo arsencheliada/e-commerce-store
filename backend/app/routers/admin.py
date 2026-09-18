@@ -322,3 +322,24 @@ async def update_order(
         print(f"❌ Error in update_order: {error_detail}", flush=True)
         raise HTTPException(status_code=500, detail=f"Failed to update order: {str(e)}")
 
+@router.get("/orders/{order_id}")
+async def get_admin_order(
+    order_id: str,
+    current_user_id: str = Depends(verify_token)
+):
+    """Get specific order details for admin"""
+    if not check_admin_role(current_user_id):
+        raise HTTPException(status_code=403, detail="Admin access required")
+    
+    try:
+        order = next((o for o in admin_orders if o["id"] == order_id), None)
+        if not order:
+            raise HTTPException(status_code=404, detail="Order not found")
+        
+        return order
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+# Password hashing
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
