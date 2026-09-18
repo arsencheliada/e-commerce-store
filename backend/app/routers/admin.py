@@ -347,3 +347,51 @@ def hash_password(password: str) -> str:
     """Hash a password using bcrypt"""
     return pwd_context.hash(password)
 
+@router.post("/init-database")
+async def initialize_database(db: Session = Depends(get_db)):
+    """Initialize database with admin user and sample products"""
+    try:
+        # Check if admin user already exists
+        existing_admin = db.query(UserModel).filter(UserModel.email == "admin@example.com").first()
+        if existing_admin:
+            return {"message": "Database already initialized", "admin_exists": True}
+        
+        # Create admin user
+        admin_user = UserModel(
+            id=str(uuid.uuid4()),
+            email="admin@example.com",
+            name="Admin User",
+            password_hash=hash_password("admin123"),
+            role="admin",
+            created_at=datetime.utcnow(),
+            updated_at=datetime.utcnow()
+        )
+        db.add(admin_user)
+        
+        # Create sample products
+        sample_products = [
+            ProductModel(
+                id=str(uuid.uuid4()),
+                name="Wireless Headphones",
+                description="High-quality wireless headphones with noise cancellation",
+                price=99.99,
+                category="Electronics",
+                image_url="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500",
+                stock=50,
+                rating=4.5,
+                created_at=datetime.utcnow(),
+                updated_at=datetime.utcnow()
+            ),
+            ProductModel(
+                id=str(uuid.uuid4()),
+                name="Smart Watch",
+                description="Fitness tracking smartwatch with heart rate monitor",
+                price=199.99,
+                category="Electronics",
+                image_url="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500",
+                stock=30,
+                rating=4.2,
+                created_at=datetime.utcnow(),
+                updated_at=datetime.utcnow()
+            ),
+            ProductModel(
