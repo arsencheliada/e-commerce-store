@@ -395,3 +395,76 @@ async def initialize_database(db: Session = Depends(get_db)):
                 updated_at=datetime.utcnow()
             ),
             ProductModel(
+                id=str(uuid.uuid4()),
+                name="Canvas Backpack",
+                description="Durable canvas backpack for travel and daily adventures",
+                price=45.99,
+                category="Clothing",
+                image_url="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500",
+                stock=25,
+                rating=4.0,
+                created_at=datetime.utcnow(),
+                updated_at=datetime.utcnow()
+            ),
+            ProductModel(
+                id=str(uuid.uuid4()),
+                name="Running Shoes",
+                description="Comfortable running shoes with excellent cushioning",
+                price=129.99,
+                category="Sports",
+                image_url="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500",
+                stock=40,
+                rating=4.3,
+                created_at=datetime.utcnow(),
+                updated_at=datetime.utcnow()
+            ),
+            ProductModel(
+                id=str(uuid.uuid4()),
+                name="Coffee Maker",
+                description="Automatic coffee maker with programmable features",
+                price=79.99,
+                category="Home & Garden",
+                image_url="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500",
+                stock=15,
+                rating=4.1,
+                created_at=datetime.utcnow(),
+                updated_at=datetime.utcnow()
+            ),
+            ProductModel(
+                id=str(uuid.uuid4()),
+                name="Bluetooth Speaker",
+                description="Portable Bluetooth speaker with 360-degree sound",
+                price=59.99,
+                category="Electronics",
+                image_url="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500",
+                stock=35,
+                rating=4.4,
+                created_at=datetime.utcnow(),
+                updated_at=datetime.utcnow()
+            ),
+            ProductModel(
+                id=str(uuid.uuid4()),
+                name="Yoga Mat",
+                description="Non-slip yoga mat for home workouts",
+                price=29.99,
+                category="Sports",
+                image_url="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=500",
+                stock=60,
+                rating=4.0,
+                created_at=datetime.utcnow(),
+                updated_at=datetime.utcnow()
+            ),
+            ProductModel(
+                id=str(uuid.uuid4()),
+                name="Laptop Stand",
+                description="Adjustable laptop stand for better ergonomics",
+                price=39.99,
+                category="Electronics",
+                image_url="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=500",
+                stock=20,
+                rating=4.2,
+                created_at=datetime.utcnow(),
+                updated_at=datetime.utcnow()
+            )
+        ]
+        
