@@ -468,3 +468,25 @@ async def initialize_database(db: Session = Depends(get_db)):
             )
         ]
         
+        for product in sample_products:
+            db.add(product)
+        
+        # Commit all changes
+        db.commit()
+        
+        return {
+            "message": "Database initialized successfully",
+            "admin_created": True,
+            "products_created": len(sample_products),
+            "admin_credentials": {
+                "email": "admin@example.com",
+                "password": "admin123"
+            }
+        }
+        
+    except Exception as e:
+        db.rollback()
+        raise HTTPException(status_code=500, detail=f"Failed to initialize database: {str(e)}")
+
+
+
