@@ -62,3 +62,10 @@ users_db = {
     }
 }
 
+def create_access_token(data: dict):
+    to_encode = data.copy()
+    expire = datetime.utcnow() + timedelta(minutes=JWT_CONFIG["access_token_expire_minutes"])
+    to_encode.update({"exp": expire})
+    encoded_jwt = jwt.encode(to_encode, JWT_CONFIG["secret_key"], algorithm=JWT_CONFIG["algorithm"])
+    return encoded_jwt
+
