@@ -81,3 +81,40 @@ def verify_token(credentials: HTTPAuthorizationCredentials = Depends(security)):
     except jwt.InvalidTokenError:
         raise HTTPException(status_code=401, detail="Invalid token")
 
+@router.post("/signup", response_model=UserResponse)
+async def signup(user_data: UserSignup, db: Session = Depends(get_db)):
+    """User registration endpoint"""
+    # Check if user already exists
+    existing_user = db.query(User).filter(User.email == user_data.email).first()
+    if existing_user:
+        raise HTTPException(status_code=400, detail="User already exists")
+    
+    # Create user with hashed password
+    user_id = f"user_{int(datetime.utcnow().timestamp())}"
+    hashed_password = pwd_context.hash(user_data.password)
+    
+    new_user = User(
+        id=user_id,
+        email=user_data.email,
+        name=f"{user_data.first_name} {user_data.last_name}",
+        password_hash=hashed_password,
+        role="customer"
+    )
+    
+    db.add(new_user)
+    db.commit()
+    db.refresh(new_user)
+    
+    # Create access token
+    access_token = create_access_token(data={"sub": user_id})
+    
+    return UserResponse(
+        id=user_id,
+        email=user_data.email,
+        first_name=user_data.first_name,
+        last_name=user_data.last_name,
+        role="customer",
+        access_token=access_token,
+        token_type="bearer"
+    )
+
