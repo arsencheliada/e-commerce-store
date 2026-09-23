@@ -162,3 +162,9 @@ async def login(user_data: UserLogin, db: Session = Depends(get_db)):
             detail=f"Internal server error during login: {str(e)}"
         )
 
+@router.post("/logout")
+async def logout():
+    """User logout endpoint"""
+    # In production, you might want to blacklist the token
+    return {"message": "Successfully logged out"}
+
