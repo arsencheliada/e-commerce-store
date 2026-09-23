@@ -168,3 +168,27 @@ async def logout():
     # In production, you might want to blacklist the token
     return {"message": "Successfully logged out"}
 
+@router.get("/me", response_model=dict)
+async def get_current_user(current_user_id: str = Depends(verify_token), db: Session = Depends(get_db)):
+    """Get current user information"""
+    try:
+        # Find user by ID
+        user = db.query(User).filter(User.id == current_user_id).first()
+        if not user:
+            raise HTTPException(status_code=404, detail="User not found")
+        
+        # Split name into first and last name
+        name_parts = user.name.split(" ", 1)
+        first_name = name_parts[0] if name_parts else ""
+        last_name = name_parts[1] if len(name_parts) > 1 else ""
+        
+        return {
+            "id": user.id,
+            "email": user.email,
+            "first_name": first_name,
+            "last_name": last_name,
+            "role": user.role
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
