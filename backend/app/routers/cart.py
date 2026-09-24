@@ -17,3 +17,15 @@ class CartItem(BaseModel):
     subtotal: float
     image_url: str = None
 
+class CartResponse(BaseModel):
+    items: List[CartItem]
+    total_items: int
+    subtotal: float
+    tax: float
+    shipping: float
+    total: float
+
+class AddToCartRequest(BaseModel):
+    product_id: str
+    quantity: int = 1
+
