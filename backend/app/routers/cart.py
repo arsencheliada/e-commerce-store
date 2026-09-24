@@ -9,3 +9,11 @@ from sqlalchemy.orm import Session
 router = APIRouter()
 
 # Pydantic models
+class CartItem(BaseModel):
+    product_id: str
+    name: str
+    price: float
+    quantity: int
+    subtotal: float
+    image_url: str = None
+
