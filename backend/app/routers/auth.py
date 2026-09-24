@@ -192,3 +192,16 @@ async def get_current_user(current_user_id: str = Depends(verify_token), db: Ses
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+@router.post("/refresh", response_model=TokenResponse)
+async def refresh_token(current_user_id: str = Depends(verify_token)):
+    """Refresh access token"""
+    try:
+        # Create new access token
+        access_token = create_access_token(data={"sub": current_user_id})
+        
+        return TokenResponse(
+            access_token=access_token,
+            token_type="bearer"
+        )
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
