@@ -35,3 +35,14 @@ class UpdateCartItemRequest(BaseModel):
 # Mock cart storage
 carts_db = {}
 
+def get_user_cart(user_id: str):
+    if user_id not in carts_db:
+        carts_db[user_id] = {"items": {}, "total_items": 0, "subtotal": 0}
+    
+    # Calculate totals
+    cart = carts_db[user_id]
+    cart["total_items"] = sum(item["quantity"] for item in cart["items"].values())
+    cart["subtotal"] = sum(item["subtotal"] for item in cart["items"].values())
+    
+    return cart
+
