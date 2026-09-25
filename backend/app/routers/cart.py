@@ -46,3 +46,16 @@ def get_user_cart(user_id: str):
     
     return cart
 
+@router.get("/", response_model=CartResponse)
+async def get_cart(current_user_id: str = Depends(verify_token)):
+    """Get user's shopping cart"""
+    cart = get_user_cart(current_user_id)
+    return CartResponse(
+        items=list(cart["items"].values()),
+        total_items=cart["total_items"],
+        subtotal=cart["subtotal"],
+        tax=cart["subtotal"] * 0.08,
+        shipping=0 if cart["subtotal"] >= 50 else 5.99,
+        total=cart["subtotal"] * 1.08 + (0 if cart["subtotal"] >= 50 else 5.99)
+    )
+
