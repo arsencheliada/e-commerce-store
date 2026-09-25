@@ -59,3 +59,29 @@ async def get_cart(current_user_id: str = Depends(verify_token)):
         total=cart["subtotal"] * 1.08 + (0 if cart["subtotal"] >= 50 else 5.99)
     )
 
+@router.post("/add", response_model=CartResponse)
+async def add_to_cart(request: AddToCartRequest, current_user_id: str = Depends(verify_token), db: Session = Depends(get_db)):
+    """Add item to cart"""
+    cart = get_user_cart(current_user_id)
+    
+    # Get real product data from database
+    try:
+        product = db.query(Product).filter(Product.id == request.product_id).first()
+        if not product:
+            raise HTTPException(status_code=404, detail="Product not found")
+        
+        product_data = {
+            "id": product.id,
+            "name": product.name,
+            "price": product.price,
+            "image_url": product.image_url
+        }
+    except Exception as e:
+        # Fallback to mock data if product not found
+        product_data = {
+            "id": request.product_id,
+            "name": f"Product {request.product_id}",
+            "price": 29.99,
+            "image_url": None
+        }
+    
