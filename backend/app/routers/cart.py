@@ -85,3 +85,26 @@ async def add_to_cart(request: AddToCartRequest, current_user_id: str = Depends(
             "image_url": None
         }
     
+    if request.product_id in cart["items"]:
+        cart["items"][request.product_id]["quantity"] += request.quantity
+        cart["items"][request.product_id]["subtotal"] = cart["items"][request.product_id]["price"] * cart["items"][request.product_id]["quantity"]
+    else:
+        cart["items"][request.product_id] = {
+            "product_id": request.product_id,
+            "name": product_data["name"],
+            "price": product_data["price"],
+            "quantity": request.quantity,
+            "subtotal": product_data["price"] * request.quantity,
+            "image_url": product_data.get("image_url", None)
+        }
+    
+    cart = get_user_cart(current_user_id)
+    return CartResponse(
+        items=list(cart["items"].values()),
+        total_items=cart["total_items"],
+        subtotal=cart["subtotal"],
+        tax=cart["subtotal"] * 0.08,
+        shipping=0 if cart["subtotal"] >= 50 else 5.99,
+        total=cart["subtotal"] * 1.08 + (0 if cart["subtotal"] >= 50 else 5.99)
+    )
+
