@@ -116,3 +116,23 @@ async def remove_cart_item(product_id: str, current_user_id: str = Depends(verif
         del cart["items"][product_id]
     return {"message": "Item removed"}
 
+@router.put("/items/{product_id}")
+async def update_cart_item(product_id: str, request: UpdateCartItemRequest, current_user_id: str = Depends(verify_token)):
+    """Update cart item quantity"""
+    cart = get_user_cart(current_user_id)
+    if product_id not in cart["items"]:
+        raise HTTPException(status_code=404, detail="Item not found in cart")
+    
+    cart["items"][product_id]["quantity"] = request.quantity
+    cart["items"][product_id]["subtotal"] = cart["items"][product_id]["price"] * request.quantity
+    
+    cart = get_user_cart(current_user_id)
+    return CartResponse(
+        items=list(cart["items"].values()),
+        total_items=cart["total_items"],
+        subtotal=cart["subtotal"],
+        tax=cart["subtotal"] * 0.08,
+        shipping=0 if cart["subtotal"] >= 50 else 5.99,
+        total=cart["subtotal"] * 1.08 + (0 if cart["subtotal"] >= 50 else 5.99)
+    )
+
