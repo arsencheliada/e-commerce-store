@@ -108,3 +108,11 @@ async def add_to_cart(request: AddToCartRequest, current_user_id: str = Depends(
         total=cart["subtotal"] * 1.08 + (0 if cart["subtotal"] >= 50 else 5.99)
     )
 
+@router.delete("/items/{product_id}")
+async def remove_cart_item(product_id: str, current_user_id: str = Depends(verify_token)):
+    """Remove item from cart"""
+    cart = get_user_cart(current_user_id)
+    if product_id in cart["items"]:
+        del cart["items"][product_id]
+    return {"message": "Item removed"}
+
