@@ -136,3 +136,11 @@ async def update_cart_item(product_id: str, request: UpdateCartItemRequest, curr
         total=cart["subtotal"] * 1.08 + (0 if cart["subtotal"] >= 50 else 5.99)
     )
 
+@router.delete("/")
+async def clear_cart(current_user_id: str = Depends(verify_token)):
+    """Clear user's shopping cart"""
+    cart = get_user_cart(current_user_id)
+    cart["items"] = {}
+    cart["total_items"] = 0
+    cart["subtotal"] = 0
+    return {"message": "Cart cleared"}
