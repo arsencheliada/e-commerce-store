@@ -26,3 +26,6 @@ class FavoriteProductResponse(BaseModel):
     rating: float = None
     review_count: int = None
 
+class FavoriteListResponse(BaseModel):
+    favorites: List[FavoriteProductResponse]
+
