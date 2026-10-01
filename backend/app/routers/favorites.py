@@ -158,3 +158,28 @@ async def remove_favorite(
         print(f"❌ Error in remove_favorite: {error_detail}", flush=True)
         raise HTTPException(status_code=500, detail=f"Failed to remove favorite: {str(e)}")
 
+@router.get("/check/{product_id}")
+async def check_favorite(
+    product_id: str,
+    current_user_id: str = Depends(verify_token),
+    db: Session = Depends(get_db)
+):
+    """Check if a product is favorited by the user"""
+    try:
+        # Ensure favorites table exists
+        Base.metadata.create_all(bind=engine)
+        
+        favorite = db.query(Favorite).filter(
+            and_(
+                Favorite.user_id == current_user_id,
+                Favorite.product_id == product_id
+            )
+        ).first()
+        
+        return {"is_favorited": favorite is not None}
+    except Exception as e:
+        import traceback
+        error_detail = f"Failed to check favorite: {str(e)}\n{traceback.format_exc()}"
+        print(f"❌ Error in check_favorite: {error_detail}", flush=True)
+        raise HTTPException(status_code=500, detail=f"Failed to check favorite: {str(e)}")
+
