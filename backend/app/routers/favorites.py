@@ -102,3 +102,25 @@ async def add_favorite(
             )
         ).first()
         
+        if existing:
+            return {"message": "Product already in favorites", "product_id": product_id}
+        
+        # Add to favorites
+        favorite = Favorite(
+            user_id=current_user_id,
+            product_id=product_id
+        )
+        db.add(favorite)
+        db.commit()
+        db.refresh(favorite)
+        
+        return {"message": "Product added to favorites", "product_id": product_id}
+    except HTTPException:
+        raise
+    except Exception as e:
+        db.rollback()
+        import traceback
+        error_detail = f"Failed to add favorite: {str(e)}\n{traceback.format_exc()}"
+        print(f"❌ Error in add_favorite: {error_detail}", flush=True)
+        raise HTTPException(status_code=500, detail=f"Failed to add favorite: {str(e)}")
+
