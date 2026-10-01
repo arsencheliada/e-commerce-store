@@ -78,3 +78,27 @@ async def get_favorites(
         print(f"❌ Error in get_favorites: {error_detail}", flush=True)
         raise HTTPException(status_code=500, detail=f"Failed to get favorites: {str(e)}")
 
+@router.post("/{product_id}")
+async def add_favorite(
+    product_id: str,
+    current_user_id: str = Depends(verify_token),
+    db: Session = Depends(get_db)
+):
+    """Add a product to favorites"""
+    try:
+        # Ensure favorites table exists
+        Base.metadata.create_all(bind=engine)
+        
+        # Check if product exists
+        product = db.query(Product).filter(Product.id == product_id).first()
+        if not product:
+            raise HTTPException(status_code=404, detail="Product not found")
+        
+        # Check if already favorited
+        existing = db.query(Favorite).filter(
+            and_(
+                Favorite.user_id == current_user_id,
+                Favorite.product_id == product_id
+            )
+        ).first()
+        
