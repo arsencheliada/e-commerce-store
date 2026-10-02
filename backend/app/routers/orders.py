@@ -52,3 +52,34 @@ class OrderList(BaseModel):
 # Mock orders storage
 orders_db = {}
 
+def generate_order_id():
+    return f"order_{len(orders_db) + 1}_{int(datetime.now().timestamp())}"
+
+@router.post("/", response_model=Order)
+async def create_order(
+    request: CreateOrderRequest,
+    current_user_id: str = Depends(verify_token),
+    db: Session = Depends(get_db)
+):
+    """Create a new order from cart"""
+    try:
+        # Import cart functions to get real cart data
+        from app.routers.cart import get_user_cart, carts_db
+        
+        # Get user's real cart data
+        cart_data = get_user_cart(current_user_id)
+        cart_items_data = list(cart_data.get("items", {}).values())
+        
+        # Convert cart items to order items
+        cart_items = []
+        for item in cart_items_data:
+            order_item = OrderItem(
+                product_id=item["product_id"],
+                name=item["name"],
+                price=item["price"],
+                quantity=item["quantity"],
+                subtotal=item["subtotal"],
+                image_url=item.get("image_url")
+            )
+            cart_items.append(order_item)
+        
