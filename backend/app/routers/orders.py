@@ -41,3 +41,14 @@ class Order(BaseModel):
     created_at: datetime
     updated_at: datetime
 
+class CreateOrderRequest(BaseModel):
+    shipping_address: ShippingAddress
+    payment_method: str = "credit_card"
+
+class OrderList(BaseModel):
+    orders: List[Order]
+    total: int
+
+# Mock orders storage
+orders_db = {}
+
