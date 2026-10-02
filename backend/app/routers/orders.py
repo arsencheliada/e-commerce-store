@@ -10,3 +10,11 @@ from app.models import Order as OrderModel, OrderItem as OrderItemModel
 router = APIRouter()
 
 # Pydantic models
+class OrderItem(BaseModel):
+    product_id: str
+    name: str
+    price: float
+    quantity: int
+    subtotal: float
+    image_url: Optional[str] = None
+
