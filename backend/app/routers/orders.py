@@ -18,3 +18,13 @@ class OrderItem(BaseModel):
     subtotal: float
     image_url: Optional[str] = None
 
+class ShippingAddress(BaseModel):
+    first_name: str
+    last_name: str
+    address: str
+    city: str
+    state: str
+    zip_code: str
+    country: str = "USA"
+    phone: str
+
