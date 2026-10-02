@@ -28,3 +28,16 @@ class ShippingAddress(BaseModel):
     country: str = "USA"
     phone: str
 
+class Order(BaseModel):
+    id: str
+    user_id: str
+    items: List[OrderItem]
+    shipping_address: Optional[ShippingAddress] = None
+    subtotal: float
+    tax: float
+    shipping: float
+    total: float
+    status: str
+    created_at: datetime
+    updated_at: datetime
+
