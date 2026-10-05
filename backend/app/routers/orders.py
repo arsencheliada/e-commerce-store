@@ -83,3 +83,32 @@ async def create_order(
             )
             cart_items.append(order_item)
         
+        if not cart_items:
+            raise HTTPException(status_code=400, detail="Cart is empty")
+        
+        subtotal = sum(item.subtotal for item in cart_items)
+        tax = subtotal * 0.08
+        shipping = 0 if subtotal >= 50 else 5.99
+        total = subtotal + tax + shipping
+        
+        order_id = generate_order_id()
+        now = datetime.now()
+        
+        # Create order in database
+        db_order = OrderModel(
+            id=order_id,
+            user_id=current_user_id,
+            status="pending",
+            subtotal=subtotal,
+            tax=tax,
+            shipping=shipping,
+            total=total,
+            shipping_address=request.shipping_address.dict(),
+            created_at=now,
+            updated_at=now
+        )
+        
+        db.add(db_order)
+        db.flush()  # Get the order ID
+        
+        # Create order items in database
