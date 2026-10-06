@@ -152,3 +152,34 @@ async def create_order(
         db.rollback()
         raise HTTPException(status_code=500, detail=str(e))
 
+@router.get("/", response_model=OrderList)
+def get_user_orders(
+    current_user_id: str = Depends(verify_token),
+    page: int = 1,
+    limit: int = 10,
+    db: Session = Depends(get_db)
+):
+    """Get user's order history"""
+    try:
+        # Get orders from database
+        db_orders = db.query(OrderModel).filter(OrderModel.user_id == current_user_id).all()
+        
+        # Convert to Pydantic models
+        orders = []
+        for db_order in db_orders:
+            # Get order items
+            order_items = db.query(OrderItemModel).filter(OrderItemModel.order_id == db_order.id).all()
+            
+            # Convert to OrderItem Pydantic models
+            items = [
+                OrderItem(
+                    product_id=item.product_id,
+                    name=item.name,
+                    price=item.price,
+                    quantity=item.quantity,
+                    subtotal=item.subtotal,
+                    image_url=item.image_url
+                ) for item in order_items
+            ]
+            
+            # Convert shipping address back to Pydantic model
