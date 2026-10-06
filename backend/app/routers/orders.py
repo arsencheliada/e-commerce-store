@@ -241,3 +241,38 @@ async def get_order(
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+@router.get("/{order_id}/tracking")
+async def get_order_tracking(
+    order_id: str,
+    current_user_id: str = Depends(verify_token)
+):
+    """Get order tracking information"""
+    try:
+        if order_id not in orders_db:
+            raise HTTPException(status_code=404, detail="Order not found")
+        
+        order = orders_db[order_id]
+        
+        if order["user_id"] != current_user_id:
+            raise HTTPException(status_code=403, detail="Access denied")
+        
+        # Mock tracking info
+        tracking_info = {
+            "order_id": order_id,
+            "status": order["status"],
+            "estimated_delivery": "2024-01-15",
+            "tracking_number": f"TRK{order_id}",
+            "updates": [
+                {
+                    "timestamp": order["created_at"],
+                    "status": "Order placed",
+                    "description": "Your order has been received"
+                }
+            ]
+        }
+        
+        return tracking_info
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
