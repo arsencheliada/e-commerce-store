@@ -112,3 +112,43 @@ async def create_order(
         db.flush()  # Get the order ID
         
         # Create order items in database
+        for item in cart_items:
+            db_order_item = OrderItemModel(
+                order_id=order_id,
+                product_id=item.product_id,
+                name=item.name,
+                price=item.price,
+                quantity=item.quantity,
+                subtotal=item.subtotal,
+                image_url=item.image_url
+            )
+            db.add(db_order_item)
+        
+        db.commit()
+        db.refresh(db_order)
+        
+        # Clear the user's cart after creating order
+        if current_user_id in carts_db:
+            carts_db[current_user_id]["items"] = {}
+            carts_db[current_user_id]["total_items"] = 0
+            carts_db[current_user_id]["subtotal"] = 0
+        
+        # Return the order in the expected format
+        return Order(
+            id=db_order.id,
+            user_id=db_order.user_id,
+            items=cart_items,
+            shipping_address=request.shipping_address,
+            subtotal=db_order.subtotal,
+            tax=db_order.tax,
+            shipping=db_order.shipping,
+            total=db_order.total,
+            status=db_order.status,
+            created_at=db_order.created_at,
+            updated_at=db_order.updated_at
+        )
+        
+    except Exception as e:
+        db.rollback()
+        raise HTTPException(status_code=500, detail=str(e))
+
