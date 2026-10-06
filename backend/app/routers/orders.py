@@ -220,3 +220,24 @@ def get_user_orders(
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+@router.get("/{order_id}", response_model=Order)
+async def get_order(
+    order_id: str,
+    current_user_id: str = Depends(verify_token)
+):
+    """Get specific order details"""
+    try:
+        if order_id not in orders_db:
+            raise HTTPException(status_code=404, detail="Order not found")
+        
+        order = orders_db[order_id]
+        
+        # Check if user owns this order
+        if order["user_id"] != current_user_id:
+            raise HTTPException(status_code=403, detail="Access denied")
+        
+        return Order(**order)
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
