@@ -183,3 +183,40 @@ def get_user_orders(
             ]
             
             # Convert shipping address back to Pydantic model
+            if db_order.shipping_address:
+                if isinstance(db_order.shipping_address, dict):
+                    shipping_address = ShippingAddress(**db_order.shipping_address)
+                else:
+                    # Handle cases where shipping_address is stored as a string (legacy data)
+                    shipping_address = None
+            else:
+                shipping_address = None
+            
+            order = Order(
+                id=db_order.id,
+                user_id=db_order.user_id,
+                items=items,
+                shipping_address=shipping_address,
+                subtotal=db_order.subtotal,
+                tax=db_order.tax,
+                shipping=db_order.shipping,
+                total=db_order.total,
+                status=db_order.status,
+                created_at=db_order.created_at,
+                updated_at=db_order.updated_at
+            )
+            orders.append(order)
+        
+        # Simple pagination
+        start_idx = (page - 1) * limit
+        end_idx = start_idx + limit
+        paginated_orders = orders[start_idx:end_idx]
+        
+        return OrderList(
+            orders=paginated_orders,
+            total=len(orders)
+        )
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
