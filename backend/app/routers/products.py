@@ -20,3 +20,11 @@ class Product(BaseModel):
     rating: Optional[float] = None
     review_count: Optional[int] = None
 
+class ProductList(BaseModel):
+    products: List[Product]
+    total: int
+    page: int
+    limit: int
+    has_next: bool
+    has_prev: bool
+
