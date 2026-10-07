@@ -8,3 +8,15 @@ from app.models import Product as ProductModel
 router = APIRouter()
 
 # Pydantic models
+class Product(BaseModel):
+    id: str
+    name: str
+    description: str
+    price: float
+    currency: str = "USD"
+    category: str
+    image_url: str
+    stock: int
+    rating: Optional[float] = None
+    review_count: Optional[int] = None
+
