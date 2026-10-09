@@ -78,3 +78,67 @@ mock_products = [
         "description": "Keep your drinks cold for hours with this insulated bottle",
         "price": 24.99,
         "currency": "USD",
+        "category": "Home & Garden",
+        "image_url": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=400",
+        "stock": 75,
+        "rating": 4.6,
+        "review_count": 189
+    },
+    {
+        "id": "5",
+        "name": "Professional Camera Lens",
+        "description": "High-quality camera lens for professional photography",
+        "price": 599.99,
+        "currency": "USD",
+        "category": "Electronics",
+        "image_url": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400",
+        "stock": 15,
+        "rating": 4.8,
+        "review_count": 67
+    },
+    {
+        "id": "6",
+        "name": "Leather Handbag",
+        "description": "Elegant leather handbag perfect for everyday use",
+        "price": 89.99,
+        "currency": "USD",
+        "category": "Clothing",
+        "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400",
+        "stock": 30,
+        "rating": 4.4,
+        "review_count": 92
+    },
+    {
+        "id": "7",
+        "name": "Canvas Backpack",
+        "description": "Durable canvas backpack for travel and daily adventures",
+        "price": 45.99,
+        "currency": "USD",
+        "category": "Clothing",
+        "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400",
+        "stock": 40,
+        "rating": 4.6,
+        "review_count": 156
+    },
+    {
+        "id": "8",
+        "name": "Cotton Tote Bag",
+        "description": "Eco-friendly cotton tote bag for shopping and beach trips",
+        "price": 15.99,
+        "currency": "USD",
+        "category": "Clothing",
+        "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400",
+        "stock": 60,
+        "rating": 4.2,
+        "review_count": 78
+    }
+]
+
+mock_categories = [
+    {"id": "1", "name": "Electronics", "description": "Electronic devices and accessories"},
+    {"id": "2", "name": "Clothing", "description": "Fashion and apparel"},
+    {"id": "3", "name": "Home & Garden", "description": "Home improvement and gardening"},
+    {"id": "4", "name": "Sports", "description": "Sports equipment and activewear"},
+    {"id": "5", "name": "Books", "description": "Books and educational materials"}
+]
+
