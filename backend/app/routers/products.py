@@ -142,3 +142,32 @@ mock_categories = [
     {"id": "5", "name": "Books", "description": "Books and educational materials"}
 ]
 
+def _normalize_image_url(raw_url: Optional[str], request: Request) -> Optional[str]:
+    """Normalize image URLs to avoid mixed content and host mismatches.
+    - If GCS is configured and URL is /uploads/ path, return GCS URL directly
+    - Force https for any http URLs not pointing to localhost
+    - Rewrite localhost/0.0.0.0/127.0.0.1 to current request host
+    - Prefix relative '/uploads' with current host and scheme (if GCS not configured)
+    """
+    print(f"🔍 _normalize_image_url called with: {raw_url}", flush=True)
+    if not raw_url:
+        print(f"   raw_url is None/empty, returning as-is", flush=True)
+        return raw_url
+
+    url = raw_url.strip()
+    base = str(request.base_url).rstrip('/')
+    print(f"   Processing URL: '{url}', base: '{base}'", flush=True)
+
+    # If URL is already a full GCS URL, return it as-is
+    if url.startswith('https://storage.googleapis.com') or url.startswith('https://storage.cloud.google.com'):
+        print(f"✅ URL is already a GCS URL: {url[:100]}...", flush=True)
+        return url
+
+    # Extract /uploads/ path from full backend URLs (e.g., "https://backend.../uploads/file.jpg" -> "/uploads/file.jpg")
+    if '/uploads/' in url:
+        # Extract just the /uploads/... part
+        uploads_index = url.find('/uploads/')
+        url = url[uploads_index:]
+        print(f"   Extracted /uploads path from full URL: {url}", flush=True)
+
+    # Relative upload path - try to get GCS URL directly if GCS is configured
