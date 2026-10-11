@@ -171,3 +171,28 @@ def _normalize_image_url(raw_url: Optional[str], request: Request) -> Optional[s
         print(f"   Extracted /uploads path from full URL: {url}", flush=True)
 
     # Relative upload path - try to get GCS URL directly if GCS is configured
+    if url.startswith('/uploads'):
+        import os
+        GCS_BUCKET_NAME = os.getenv("GCS_BUCKET_NAME", "")
+        print(f"🔍 Normalizing /uploads URL: {url}, GCS_BUCKET_NAME: {GCS_BUCKET_NAME}", flush=True)
+        if GCS_BUCKET_NAME:
+            # Extract filename from path (e.g., "/uploads/filename.jpg" -> "filename.jpg")
+            filename = url.replace('/uploads/', '').lstrip('/')
+            print(f"   Extracted filename: {filename}", flush=True)
+            if filename:
+                try:
+                    from google.cloud import storage
+                    from datetime import timedelta
+                    
+                    print(f"   Creating GCS client...", flush=True)
+                    client = storage.Client()
+                    bucket = client.bucket(GCS_BUCKET_NAME)
+                    blob_path = f"uploads/{filename}"
+                    blob = bucket.blob(blob_path)
+                    print(f"   Blob path: {blob_path}", flush=True)
+                    
+                    # Use public URL directly (bucket is already public, no need to make blobs public)
+                    # This is much faster - just construct the URL without API calls
+                    public_url = f"https://storage.googleapis.com/{GCS_BUCKET_NAME}/{blob_path}"
+                    print(f"✅ Using public GCS URL: {public_url}", flush=True)
+                    return public_url
