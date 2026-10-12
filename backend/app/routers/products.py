@@ -196,3 +196,39 @@ def _normalize_image_url(raw_url: Optional[str], request: Request) -> Optional[s
                     public_url = f"https://storage.googleapis.com/{GCS_BUCKET_NAME}/{blob_path}"
                     print(f"✅ Using public GCS URL: {public_url}", flush=True)
                     return public_url
+                except Exception as e:
+                    print(f"❌ ERROR getting GCS URL for {filename}: {e}", flush=True)
+                    import traceback
+                    traceback.print_exc()
+        else:
+            print(f"⚠️ GCS not configured (GCS_BUCKET_NAME is empty), using backend URL for {url}", flush=True)
+        
+        # Fallback to backend URL if GCS not configured or lookup failed
+        backend_url = f"{base}{url}"
+        print(f"📎 Falling back to backend URL: {backend_url}", flush=True)
+        return backend_url
+
+    # Localhost variants -> current host
+    localhost_prefixes = (
+        'http://localhost', 'http://127.0.0.1', 'http://0.0.0.0',
+        'https://localhost', 'https://127.0.0.1', 'https://0.0.0.0',
+    )
+    if url.startswith(localhost_prefixes):
+        # keep path/query, replace origin with current base
+        try:
+            from urllib.parse import urlparse
+            parsed = urlparse(url)
+            path_and_query = parsed.path or ''
+            if parsed.query:
+                path_and_query += f"?{parsed.query}"
+            return f"{base}{path_and_query}"
+        except Exception:
+            return base
+
+    # Generic http -> https
+    if url.startswith('http://'):
+        return 'https://' + url[len('http://'):]
+
+    return url
+
+
