@@ -232,3 +232,34 @@ def _normalize_image_url(raw_url: Optional[str], request: Request) -> Optional[s
     return url
 
 
+@router.get("/", response_model=ProductList)
+async def get_products(
+    request: Request,
+    page: int = Query(1, ge=1, description="Page number"),
+    limit: int = Query(10, ge=1, le=100, description="Items per page"),
+    category: Optional[str] = Query(None, description="Filter by category"),
+    search: Optional[str] = Query(None, description="Search query"),
+    min_price: Optional[float] = Query(None, ge=0, description="Minimum price"),
+    max_price: Optional[float] = Query(None, ge=0, description="Maximum price"),
+    sort_by: Optional[str] = Query("name", description="Sort by field"),
+    sort_order: Optional[str] = Query("asc", description="Sort order (asc/desc)"),
+    db: Session = Depends(get_db)
+):
+    """Get products with filtering, searching, and pagination"""
+    try:
+        # Start with base query
+        query = db.query(ProductModel)
+        
+        # Apply category filter
+        if category:
+            query = query.filter(ProductModel.category.ilike(f"%{category}%"))
+        
+        # Apply search filter
+        if search:
+            search_term = f"%{search}%"
+            query = query.filter(
+                ProductModel.name.ilike(search_term) | 
+                ProductModel.description.ilike(search_term)
+            )
+        
+        # Apply price filters
