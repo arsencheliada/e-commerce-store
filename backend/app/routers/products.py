@@ -287,3 +287,30 @@ async def get_products(
         
         # Convert to Product objects
         products = []
+        for db_product in db_products:
+            product = Product(
+                id=db_product.id,
+                name=db_product.name,
+                description=db_product.description,
+                price=db_product.price,
+                currency="USD",
+                category=db_product.category,
+                image_url=_normalize_image_url(db_product.image_url, request),
+                stock=db_product.stock,
+                rating=db_product.rating,
+                review_count=0  # We can add review count later
+            )
+            products.append(product)
+        
+        return ProductList(
+            products=products,
+            total=total,
+            page=page,
+            limit=limit,
+            has_next=offset + limit < total,
+            has_prev=page > 1
+        )
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
