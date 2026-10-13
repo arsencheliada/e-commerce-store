@@ -263,3 +263,27 @@ async def get_products(
             )
         
         # Apply price filters
+        if min_price is not None:
+            query = query.filter(ProductModel.price >= min_price)
+        if max_price is not None:
+            query = query.filter(ProductModel.price <= max_price)
+        
+        # Apply sorting
+        if sort_by == "name":
+            query = query.order_by(ProductModel.name.asc() if sort_order.lower() == "asc" else ProductModel.name.desc())
+        elif sort_by == "price":
+            query = query.order_by(ProductModel.price.asc() if sort_order.lower() == "asc" else ProductModel.price.desc())
+        elif sort_by == "rating":
+            query = query.order_by(ProductModel.rating.asc() if sort_order.lower() == "asc" else ProductModel.rating.desc())
+        else:
+            query = query.order_by(ProductModel.name.asc())
+        
+        # Get total count
+        total = query.count()
+        
+        # Apply pagination
+        offset = (page - 1) * limit
+        db_products = query.offset(offset).limit(limit).all()
+        
+        # Convert to Product objects
+        products = []
