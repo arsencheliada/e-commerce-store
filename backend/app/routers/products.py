@@ -346,3 +346,31 @@ async def get_categories(db: Session = Depends(get_db)):
         except Exception as fallback_error:
             raise HTTPException(status_code=500, detail=f"Error: {str(e)}")
 
+@router.get("/featured", response_model=List[Product])
+async def get_featured_products(request: Request, db: Session = Depends(get_db)):
+    """Get featured products (highly rated or popular)"""
+    try:
+        # Get top 3 products by rating
+        db_products = db.query(ProductModel).order_by(ProductModel.rating.desc()).limit(3).all()
+        
+        products = []
+        for db_product in db_products:
+            product = Product(
+                id=db_product.id,
+                name=db_product.name,
+                description=db_product.description,
+                price=db_product.price,
+                currency="USD",
+                category=db_product.category,
+                image_url=_normalize_image_url(db_product.image_url, request),
+                stock=db_product.stock,
+                rating=db_product.rating,
+                review_count=0
+            )
+            products.append(product)
+        
+        return products
+    except Exception as e:
+        print(f"Error in featured products: {e}")
+        raise HTTPException(status_code=500, detail=f"Error: {str(e)}")
+
