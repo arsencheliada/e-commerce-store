@@ -402,3 +402,30 @@ async def get_product(product_id: str, request: Request, db: Session = Depends(g
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+@router.get("/search/suggestions")
+async def get_search_suggestions(q: str = Query(..., min_length=1)):
+    """Get search suggestions based on query"""
+    try:
+        if len(q) < 2:
+            return {"suggestions": []}
+        
+        q_lower = q.lower()
+        suggestions = []
+        
+        # Get product name suggestions
+        for product in mock_products:
+            if q_lower in product["name"].lower():
+                suggestions.append(product["name"])
+        
+        # Get category suggestions
+        for category in mock_categories:
+            if q_lower in category["name"].lower():
+                suggestions.append(category["name"])
+        
+        # Remove duplicates and limit results
+        unique_suggestions = list(set(suggestions))[:5]
+        
+        return {"suggestions": unique_suggestions}
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
