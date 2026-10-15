@@ -19,3 +19,7 @@ if not os.path.exists(UPLOAD_DIR):
 ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".webp"}
 MAX_FILE_SIZE = 5 * 1024 * 1024  # 5MB
 
+def allowed_file(filename):
+    """Check if file extension is allowed"""
+    return any(filename.lower().endswith(ext) for ext in ALLOWED_EXTENSIONS)
+
