@@ -50,3 +50,26 @@ def upload_to_gcs(file_content: bytes, filename: str) -> str:
         # Try to make blob publicly readable
         # This will work even if bucket has public access prevention enabled
         # (individual blobs can be made public even when bucket-level prevention is on)
+        try:
+            blob.make_public()
+            print(f"✅ Blob made public: {blob.public_url}", flush=True)
+            return blob.public_url
+        except Exception as public_error:
+            # If making public fails (e.g., org policy), generate a signed URL instead
+            print(f"⚠️ Could not make blob public (may be restricted by org policy): {public_error}", flush=True)
+            print(f"ℹ️ Using signed URL instead (valid for 1 year)", flush=True)
+            
+            # Generate signed URL that's valid for 1 year
+            from datetime import timedelta
+            url = blob.generate_signed_url(
+                expiration=timedelta(days=365),
+                method='GET'
+            )
+            return url
+        
+    except Exception as e:
+        print(f"❌ GCS upload failed: {e}", flush=True)
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Failed to upload to cloud storage: {str(e)}")
+
