@@ -73,3 +73,34 @@ def upload_to_gcs(file_content: bytes, filename: str) -> str:
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Failed to upload to cloud storage: {str(e)}")
 
+@router.post("/image")
+async def upload_image(
+    file: UploadFile = File(...),
+    current_user_id: str = Depends(verify_token)
+):
+    """Upload an image file to GCS (or local filesystem as fallback)"""
+    try:
+        # Check if file is provided
+        if not file.filename:
+            raise HTTPException(status_code=400, detail="No file provided")
+        
+        # Check file extension
+        if not allowed_file(file.filename):
+            raise HTTPException(
+                status_code=400, 
+                detail=f"File type not allowed. Allowed types: {', '.join(ALLOWED_EXTENSIONS)}"
+            )
+        
+        # Check file size
+        file_content = await file.read()
+        if len(file_content) > MAX_FILE_SIZE:
+            raise HTTPException(
+                status_code=400, 
+                detail=f"File too large. Maximum size: {MAX_FILE_SIZE // (1024*1024)}MB"
+            )
+        
+        # Generate unique filename
+        file_extension = os.path.splitext(file.filename)[1].lower()
+        unique_filename = f"{uuid.uuid4()}{file_extension}"
+        
+        # Upload to GCS if configured, otherwise use local filesystem
