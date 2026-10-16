@@ -104,3 +104,47 @@ async def upload_image(
         unique_filename = f"{uuid.uuid4()}{file_extension}"
         
         # Upload to GCS if configured, otherwise use local filesystem
+        if USE_GCS:
+            print(f"📤 Uploading to GCS bucket: {GCS_BUCKET_NAME}", flush=True)
+            try:
+                file_url = upload_to_gcs(file_content, unique_filename)
+                print(f"✅ Image uploaded to GCS successfully!", flush=True)
+                print(f"   URL: {file_url}", flush=True)
+                print(f"   Bucket: {GCS_BUCKET_NAME}", flush=True)
+                print(f"   Filename: {unique_filename}", flush=True)
+            except Exception as gcs_error:
+                print(f"❌ GCS upload failed: {gcs_error}", flush=True)
+                import traceback
+                traceback.print_exc()
+                print(f"⚠️ Falling back to local filesystem storage", flush=True)
+                # Fallback to local storage
+                file_path = os.path.join(UPLOAD_DIR, unique_filename)
+                with open(file_path, "wb") as buffer:
+                    buffer.write(file_content)
+                file_url = f"/uploads/{unique_filename}"
+                print(f"⚠️ Using local storage: {file_url}", flush=True)
+        else:
+            # Local filesystem storage (for development)
+            print(f"ℹ️ GCS not configured (GCS_BUCKET_NAME not set), using local storage", flush=True)
+            file_path = os.path.join(UPLOAD_DIR, unique_filename)
+            with open(file_path, "wb") as buffer:
+                buffer.write(file_content)
+            file_url = f"/uploads/{unique_filename}"
+            print(f"📁 Saved locally: {file_url}", flush=True)
+        
+        return JSONResponse(content={
+            "message": "Image uploaded successfully",
+            "file_url": file_url,
+            "filename": unique_filename,
+            "original_filename": file.filename,
+            "size": len(file_content)
+        })
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        print(f"❌ Upload error: {e}", flush=True)
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Upload failed: {str(e)}")
+
