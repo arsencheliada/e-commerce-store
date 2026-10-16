@@ -148,3 +148,21 @@ async def upload_image(
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Upload failed: {str(e)}")
 
+@router.get("/image/{filename}")
+async def get_image(filename: str):
+    """Serve uploaded images (only for local filesystem, GCS files are served directly)"""
+    try:
+        # If using GCS, images are served directly from GCS public URLs
+        # This endpoint is only for local filesystem fallback
+        file_path = os.path.join(UPLOAD_DIR, filename)
+        
+        if not os.path.exists(file_path):
+            raise HTTPException(status_code=404, detail="Image not found")
+        
+        from fastapi.responses import FileResponse
+        return FileResponse(file_path)
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to serve image: {str(e)}")
