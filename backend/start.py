@@ -41,3 +41,6 @@ except Exception as e:
     # Fallback to minimal app
     from fastapi import FastAPI
     app = FastAPI()
+    @app.get("/")
+    async def root():
+        return {"status": "error", "message": f"App import failed: {str(e)}"}
