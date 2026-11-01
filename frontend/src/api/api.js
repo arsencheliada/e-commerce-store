@@ -53,3 +53,32 @@ api.interceptors.response.use(
 );
 
 // API endpoints with versioning
+export const endpoints = {
+  // Auth
+  auth: {
+    login: '/api/v1/auth/login',
+    signup: '/api/v1/auth/signup',
+    logout: '/api/v1/auth/logout',
+    me: '/api/v1/auth/me',
+    refresh: '/api/v1/auth/refresh',
+  },
+  
+  // Products
+  products: {
+    list: '/api/v1/products/',  // Add trailing slash to avoid redirect
+    detail: (id) => `/api/v1/products/${id}`,
+    categories: '/api/v1/products/categories',
+    featured: '/api/v1/products/featured',
+    search: '/api/v1/products/search/suggestions',
+  },
+  
+  // Cart
+  cart: {
+    get: '/api/v1/cart',
+    add: '/api/v1/cart/add',
+    update: (id) => `/api/v1/cart/items/${id}`,
+    remove: (id) => `/api/v1/cart/items/${id}`,
+    clear: '/api/v1/cart',
+    count: '/api/v1/cart/count',
+  },
+  
