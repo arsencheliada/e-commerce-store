@@ -130,3 +130,84 @@ const CartDrawer = () => {
                       <span className="text-sm font-medium text-gray-900 w-8 text-center">
                         {item.quantity}
                       </span>
+                      <button
+                        onClick={() => updateQuantity(item.product_id, item.quantity + 1)}
+                        className="p-1 text-gray-400 hover:text-gray-600 transition-colors"
+                      >
+                        <Plus size={16} />
+                      </button>
+                    </div>
+
+                    {/* Remove Button */}
+                    <button
+                      onClick={() => removeFromCart(item.product_id)}
+                      className="p-2 text-gray-400 hover:text-accent-600 transition-colors"
+                    >
+                      <Trash2 size={16} />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Cart Summary */}
+          {cartItems.length > 0 && (
+            <div className="border-t border-gray-200 p-6 space-y-4">
+              {/* Summary Details */}
+              <div className="space-y-2">
+                <div className="flex justify-between text-sm text-gray-600">
+                  <span>Subtotal</span>
+                  <span>{formatPrice(cartTotal)}</span>
+                </div>
+                <div className="flex justify-between text-sm text-gray-600">
+                  <span>Tax (8%)</span>
+                  <span>{formatPrice(tax)}</span>
+                </div>
+                <div className="flex justify-between text-sm text-gray-600">
+                  <span>Shipping</span>
+                  <span>{shipping === 0 ? 'Free' : formatPrice(shipping)}</span>
+                </div>
+                {shipping > 0 && (
+                  <div className="text-xs text-primary-600">
+                    Spend ${(50 - cartTotal).toFixed(2)} more for free shipping
+                  </div>
+                )}
+                <div className="border-t border-gray-200 pt-2">
+                  <div className="flex justify-between text-lg font-semibold text-gray-900">
+                    <span>Total</span>
+                    <span>{formatPrice(total)}</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Checkout Button */}
+              <button
+                onClick={handleCheckout}
+                className="w-full btn-primary py-3 text-lg font-medium"
+              >
+                Proceed to Checkout
+              </button>
+
+              {/* Continue Shopping */}
+              <button
+                onClick={() => {
+                  setIsOpen(false);
+                  navigate('/products');
+                }}
+                className="w-full btn-secondary py-3 text-lg font-medium"
+              >
+                Continue Shopping
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default CartDrawer;
+
+
+
