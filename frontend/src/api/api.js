@@ -82,3 +82,37 @@ export const endpoints = {
     count: '/api/v1/cart/count',
   },
   
+  // Orders
+  orders: {
+    create: '/api/v1/orders',
+    list: '/api/v1/orders',
+    detail: (id) => `/api/v1/orders/${id}`,
+    tracking: (id) => `/api/v1/orders/${id}/tracking`,
+  },
+  
+  // Admin
+  admin: {
+    stats: '/api/v1/admin/stats',
+    products: {
+      list: '/api/v1/admin/products',
+      create: '/api/v1/admin/products',
+      update: (id) => `/api/v1/admin/products/${id}`,
+      delete: (id) => `/api/v1/admin/products/${id}`,
+    },
+    orders: {
+      list: '/api/v1/admin/orders',
+      detail: (id) => `/api/v1/admin/orders/${id}`,
+      updateStatus: (id) => `/api/v1/admin/orders/${id}/status`,
+    },
+  },
+  
+  // Favorites
+  favorites: {
+    list: '/api/v1/favorites',
+    add: (productId) => `/api/v1/favorites/${productId}`,
+    remove: (productId) => `/api/v1/favorites/${productId}`,
+    check: (productId) => `/api/v1/favorites/check/${productId}`,
+  },
+};
+
+export { api };
