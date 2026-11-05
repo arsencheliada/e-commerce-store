@@ -51,3 +51,100 @@ const Footer = () => {
                   Clothing
                 </Link>
               </li>
+              <li>
+                <Link to="/products?category=Home%20%26%20Garden" className="text-gray-300 hover:text-white transition-colors">
+                  Home & Garden
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Customer Service */}
+          <div>
+            <h3 className="text-sm font-semibold text-gray-400 tracking-wider uppercase mb-4">
+              Customer Service
+            </h3>
+            <ul className="space-y-2">
+              <li>
+                <Link to="/orders" className="text-gray-300 hover:text-white transition-colors">
+                  Order Tracking
+                </Link>
+              </li>
+              <li>
+                <button 
+                  onClick={() => setShowReturnsModal(true)}
+                  className="text-gray-300 hover:text-white transition-colors text-left"
+                >
+                  Returns & Exchanges
+                </button>
+              </li>
+              <li>
+                <button 
+                  onClick={() => setShowFAQModal(true)}
+                  className="text-gray-300 hover:text-white transition-colors text-left"
+                >
+                  FAQ
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="border-t border-gray-800 mt-8 pt-8">
+          <div className="flex flex-col md:flex-row justify-between items-center">
+            <p className="text-gray-400 text-sm">
+              © 2024 E-commerce Store. All rights reserved.
+            </p>
+            <div className="flex space-x-6 mt-4 md:mt-0">
+              <button 
+                onClick={() => setShowPrivacyModal(true)}
+                className="text-gray-400 hover:text-white text-sm transition-colors"
+              >
+                Privacy Policy
+              </button>
+              <button 
+                onClick={() => setShowTermsModal(true)}
+                className="text-gray-400 hover:text-white text-sm transition-colors"
+              >
+                Terms of Service
+              </button>
+              <button 
+                onClick={() => setShowCookieModal(true)}
+                className="text-gray-400 hover:text-white text-sm transition-colors"
+              >
+                Cookie Policy
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Modals */}
+      <ReturnsExchangesModal 
+        isOpen={showReturnsModal} 
+        onClose={() => setShowReturnsModal(false)} 
+      />
+      <FAQModal 
+        isOpen={showFAQModal} 
+        onClose={() => setShowFAQModal(false)} 
+      />
+      <PrivacyPolicyModal 
+        isOpen={showPrivacyModal} 
+        onClose={() => setShowPrivacyModal(false)} 
+      />
+      <TermsOfServiceModal 
+        isOpen={showTermsModal} 
+        onClose={() => setShowTermsModal(false)} 
+      />
+      <CookiePolicyModal 
+        isOpen={showCookieModal} 
+        onClose={() => setShowCookieModal(false)} 
+      />
+    </footer>
+  );
+};
+
+export default Footer;
+
+
+
