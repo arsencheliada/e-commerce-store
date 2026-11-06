@@ -20,3 +20,31 @@ const Header = () => {
   // But only if the search bar is empty (don't override user typing)
   useEffect(() => {
     if (location.pathname === '/products' && !searchQuery) {
+      const urlSearchQuery = searchParams.get('search') || '';
+      // Only sync if search bar is empty to avoid interfering with user typing
+      if (urlSearchQuery && !searchQuery) {
+        // Don't set it - let user see empty search bar after searching
+      }
+    }
+  }, [location.pathname, searchParams]);
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    const trimmedQuery = searchQuery.trim();
+    if (trimmedQuery) {
+      // Navigate to products page with search query
+      // Works from any page - always goes to /products with search
+      navigate(`/products?page=1&limit=12&sort_by=name&sort_order=asc&search=${encodeURIComponent(trimmedQuery)}`);
+      // Clear search bar after searching
+      setSearchQuery('');
+    } else {
+      // If search is empty, navigate to products page without search
+      navigate('/products?page=1&limit=12&sort_by=name&sort_order=asc');
+      setSearchQuery('');
+    }
+  };
+
+  const clearSearch = () => {
+    setSearchQuery('');
+    // If on products page, also clear from URL
+    if (location.pathname === '/products') {
