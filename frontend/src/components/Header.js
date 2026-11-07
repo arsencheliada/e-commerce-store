@@ -48,3 +48,20 @@ const Header = () => {
     setSearchQuery('');
     // If on products page, also clear from URL
     if (location.pathname === '/products') {
+      const newParams = new URLSearchParams(searchParams);
+      newParams.delete('search');
+      newParams.set('page', '1');
+      navigate(`/products?${newParams.toString()}`);
+    }
+  };
+
+  const handleLogout = () => {
+    logout();
+    setIsAccountOpen(false);
+    navigate('/');
+  };
+
+  const cartItemCount = cartItems.reduce((total, item) => total + item.quantity, 0);
+  
+  // Update favorites count in real-time
+  useEffect(() => {
