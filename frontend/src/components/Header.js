@@ -134,3 +134,53 @@ const Header = () => {
                       </svg>
                     </button>
                   )}
+                  <button
+                    type="submit"
+                    className="p-1 text-gray-400 hover:text-primary-600 transition-colors"
+                    title="Search"
+                  >
+                    <Search size={20} />
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          {/* Right side actions */}
+          <div className="flex items-center space-x-4">
+            {/* Favorites Icon - Only show when logged in */}
+            {isAuthenticated && (
+              <Link
+                to="/favorites"
+                className="relative p-2 text-gray-600 hover:text-primary-600 transition-colors"
+              >
+                <Heart size={24} />
+                {favoritesCount > 0 && (
+                  <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-medium">
+                    {favoritesCount > 99 ? '99+' : favoritesCount}
+                  </span>
+                )}
+              </Link>
+            )}
+
+            {/* Cart Icon */}
+            <Link
+              to="/cart"
+              className="relative p-2 text-gray-600 hover:text-primary-600 transition-colors"
+            >
+              <ShoppingCart size={24} />
+              {cartItemCount > 0 && (
+                <span className="absolute -top-1 -right-1 bg-accent-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-medium">
+                  {cartItemCount > 99 ? '99+' : cartItemCount}
+                </span>
+              )}
+            </Link>
+
+            {/* Account Menu */}
+            {user ? (
+              <div className="relative">
+                <button
+                  onClick={() => setIsAccountOpen(!isAccountOpen)}
+                  className="flex items-center space-x-2 p-2 text-gray-600 hover:text-primary-600 transition-colors rounded-lg hover:bg-gray-50"
+                >
+                  <User size={20} />
