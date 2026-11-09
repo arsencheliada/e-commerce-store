@@ -184,3 +184,55 @@ const Header = () => {
                   className="flex items-center space-x-2 p-2 text-gray-600 hover:text-primary-600 transition-colors rounded-lg hover:bg-gray-50"
                 >
                   <User size={20} />
+                  <span className="hidden sm:block">{user.first_name}</span>
+                  <ChevronDown size={16} />
+                </button>
+
+                {/* Account Dropdown */}
+                {isAccountOpen && (
+                  <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-strong border border-gray-200 py-2 z-50">
+                    <Link
+                      to="/orders"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+                      onClick={() => setIsAccountOpen(false)}
+                    >
+                      My Orders
+                    </Link>
+                    {user.role === 'admin' && (
+                      <Link
+                        to="/admin"
+                        className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+                        onClick={() => setIsAccountOpen(false)}
+                      >
+                        Admin Dashboard
+                      </Link>
+                    )}
+                    <hr className="my-2" />
+                    <button
+                      onClick={handleLogout}
+                      className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+                    >
+                      Sign Out
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="flex items-center space-x-2">
+                <Link
+                  to="/login"
+                  className="text-gray-600 hover:text-primary-600 transition-colors font-medium"
+                >
+                  Sign In
+                </Link>
+                <span className="text-gray-300">|</span>
+                <Link
+                  to="/signup"
+                  className="btn-primary text-sm"
+                >
+                  Sign Up
+                </Link>
+              </div>
+            )}
+
+            {/* Mobile menu button */}
