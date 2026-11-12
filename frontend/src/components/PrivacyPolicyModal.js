@@ -48,3 +48,70 @@ const PrivacyPolicyModal = ({ isOpen, onClose }) => {
                     <h4 className="font-semibold text-gray-900 mb-2">2. How We Use Your Information</h4>
                     <p className="mb-2">We use the information we collect to:</p>
                     <ul className="list-disc list-inside space-y-1 ml-4">
+                      <li>Process and fulfill your orders</li>
+                      <li>Provide customer support and respond to your inquiries</li>
+                      <li>Send you order confirmations, shipping updates, and account notifications</li>
+                      <li>Improve our website, products, and services</li>
+                      <li>Send you marketing communications (with your consent)</li>
+                      <li>Prevent fraud and ensure security</li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-2">3. Information Sharing</h4>
+                    <p className="mb-2">We do not sell, trade, or otherwise transfer your personal information to third parties except:</p>
+                    <ul className="list-disc list-inside space-y-1 ml-4">
+                      <li>With service providers who assist us in operating our website and conducting our business</li>
+                      <li>When required by law or to protect our rights</li>
+                      <li>In connection with a business transfer or acquisition</li>
+                      <li>With your explicit consent</li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-2">4. Data Security</h4>
+                    <p>We implement appropriate security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. However, no method of transmission over the internet is 100% secure.</p>
+                  </div>
+
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-2">5. Cookies and Tracking</h4>
+                    <p>We use cookies and similar technologies to enhance your browsing experience, analyze site traffic, and personalize content. You can control cookie settings through your browser preferences.</p>
+                  </div>
+
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-2">6. Your Rights</h4>
+                    <p className="mb-2">You have the right to:</p>
+                    <ul className="list-disc list-inside space-y-1 ml-4">
+                      <li>Access and update your personal information</li>
+                      <li>Request deletion of your account and data</li>
+                      <li>Opt-out of marketing communications</li>
+                      <li>Request a copy of your data</li>
+                      <li>Withdraw consent for data processing</li>
+                    </ul>
+                  </div>
+
+                  <div className="bg-blue-50 p-3 rounded-md">
+                    <p className="text-blue-800 text-sm">
+                      <strong>Note:</strong> This privacy policy may be updated from time to time. We will notify you of any material changes by posting the new policy on this page.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+            <button
+              type="button"
+              onClick={onClose}
+              className="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-primary-600 text-base font-medium text-white hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 sm:ml-3 sm:w-auto sm:text-sm"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default PrivacyPolicyModal;
