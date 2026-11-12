@@ -19,3 +19,16 @@ const ProductCard = ({ product }) => {
       return;
     }
 
+    const checkFavorite = async () => {
+      try {
+        const response = await api.get(endpoints.favorites.check(product.id));
+        setIsFavorited(response.data.is_favorited);
+      } catch (error) {
+        console.error('Failed to check favorite status:', error);
+        setIsFavorited(false);
+      }
+    };
+
+    checkFavorite();
+  }, [product.id, isAuthenticated]);
+
