@@ -32,3 +32,29 @@ const ProductCard = ({ product }) => {
     checkFavorite();
   }, [product.id, isAuthenticated]);
 
+  const handleToggleFavorite = async () => {
+    if (!isAuthenticated) {
+      // Redirect to login if not authenticated
+      window.location.href = '/login';
+      return;
+    }
+
+    try {
+      if (isFavorited) {
+        // Remove from favorites
+        await api.delete(endpoints.favorites.remove(product.id));
+        setIsFavorited(false);
+      } else {
+        // Add to favorites
+        await api.post(endpoints.favorites.add(product.id));
+        setIsFavorited(true);
+      }
+      
+      // Dispatch custom event to update header count in real-time
+      window.dispatchEvent(new CustomEvent('favoritesUpdated'));
+    } catch (error) {
+      console.error('Failed to toggle favorite:', error);
+      // Optionally show error message to user
+    }
+  };
+
