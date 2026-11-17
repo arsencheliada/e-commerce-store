@@ -26,3 +26,29 @@ export const AuthProvider = ({ children }) => {
     }
   }, []);
 
+  const checkAuthStatus = async () => {
+    try {
+      const response = await api.get(endpoints.auth.me);
+      setUser(response.data);
+    } catch (error) {
+      console.error('Auth check failed:', error);
+      localStorage.removeItem('token');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const login = async (email, password) => {
+    // Clear any previous error before attempting login
+    setError(null);
+    
+    try {
+      const response = await api.post(endpoints.auth.login, { email, password });
+      const { access_token, ...userData } = response.data;
+      
+      localStorage.setItem('token', access_token);
+      setUser(userData);
+      setError(null);
+      
+      return { success: true };
+    } catch (error) {
