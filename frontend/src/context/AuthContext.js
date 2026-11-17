@@ -52,3 +52,20 @@ export const AuthProvider = ({ children }) => {
       
       return { success: true };
     } catch (error) {
+      const errorMessage = error.response?.data?.detail || error.message || 'Invalid email or password';
+      setError(errorMessage);
+      return { success: false, error: errorMessage };
+    }
+  };
+
+  const signup = async (userData) => {
+    try {
+      const response = await api.post(endpoints.auth.signup, userData);
+      const { access_token, ...user } = response.data;
+      
+      localStorage.setItem('token', access_token);
+      setUser(user);
+      setError(null); // Only clear error on successful signup
+      
+      return { success: true };
+    } catch (error) {
