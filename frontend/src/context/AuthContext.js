@@ -83,3 +83,20 @@ export const AuthProvider = ({ children }) => {
     // Note: Favorites are now stored in the database and persist across sessions
   };
 
+  const clearError = () => {
+    setError(null);
+  };
+
+  const clearErrorWithDelay = () => {
+    setTimeout(() => {
+      setError(null);
+    }, 5000); // Clear error after 5 seconds
+  };
+
+  const clearAllUserData = () => {
+    localStorage.removeItem('token');
+    setUser(null);
+    setError(null);
+    // Note: Favorites are stored in the database and persist across sessions
+  };
+
