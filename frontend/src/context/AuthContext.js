@@ -100,3 +100,23 @@ export const AuthProvider = ({ children }) => {
     // Note: Favorites are stored in the database and persist across sessions
   };
 
+  const value = {
+    user,
+    loading,
+    error,
+    login,
+    signup,
+    logout,
+    clearError,
+    clearErrorWithDelay,
+    clearAllUserData,
+    isAuthenticated: !!user,
+    isAdmin: user?.role === 'admin',
+  };
+
+  return (
+    <AuthContext.Provider value={value}>
+      {children}
+    </AuthContext.Provider>
+  );
+};
