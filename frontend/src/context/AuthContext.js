@@ -69,3 +69,17 @@ export const AuthProvider = ({ children }) => {
       
       return { success: true };
     } catch (error) {
+      const errorMessage = error.response?.data?.detail || 'Signup failed';
+      setError(errorMessage);
+      return { success: false, error: errorMessage };
+    }
+  };
+
+  const logout = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('loginError'); // Clear any stored errors
+    setUser(null);
+    setError(null);
+    // Note: Favorites are now stored in the database and persist across sessions
+  };
+
