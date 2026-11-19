@@ -23,3 +23,32 @@ export const CartProvider = ({ children }) => {
     
     try {
       setLoading(true);
+      const response = await api.get(endpoints.cart.get);
+      setCartItems(response.data.items || []);
+    } catch (error) {
+      console.error('Failed to load cart:', error);
+      setError('Failed to load cart');
+    } finally {
+      setLoading(false);
+    }
+  }, [isAuthenticated]);
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      loadCart();
+    }
+  }, [isAuthenticated]);
+
+  const addToCart = async (productId, quantity = 1) => {
+    try {
+      setError(null);
+      const response = await api.post(endpoints.cart.add, { product_id: productId, quantity });
+      setCartItems(response.data.items || []);
+      return { success: true };
+    } catch (error) {
+      const errorMessage = error.response?.data?.detail || 'Failed to add item to cart';
+      setError(errorMessage);
+      return { success: false, error: errorMessage };
+    }
+  };
+
