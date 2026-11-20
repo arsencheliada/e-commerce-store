@@ -52,3 +52,33 @@ export const CartProvider = ({ children }) => {
     }
   };
 
+  const removeFromCart = async (productId) => {
+    try {
+      setError(null);
+      await api.delete(endpoints.cart.remove(productId));
+      setCartItems(prev => prev.filter(item => item.product_id !== productId));
+      return { success: true };
+    } catch (error) {
+      const errorMessage = error.response?.data?.detail || 'Failed to remove item from cart';
+      setError(errorMessage);
+      return { success: false, error: errorMessage };
+    }
+  };
+
+  const updateQuantity = async (productId, quantity) => {
+    if (quantity <= 0) {
+      return removeFromCart(productId);
+    }
+
+    try {
+      setError(null);
+      const response = await api.put(endpoints.cart.update(productId), { quantity });
+      setCartItems(response.data.items || []);
+      return { success: true };
+    } catch (error) {
+      const errorMessage = error.response?.data?.detail || 'Failed to update quantity';
+      setError(errorMessage);
+      return { success: false, error: errorMessage };
+    }
+  };
+
