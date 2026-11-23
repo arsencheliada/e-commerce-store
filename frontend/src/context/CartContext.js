@@ -107,3 +107,28 @@ export const CartProvider = ({ children }) => {
     return cartItems.find(item => item.product_id === productId);
   };
 
+  const clearError = () => {
+    setError(null);
+  };
+
+  const value = {
+    cartItems,
+    loading,
+    error,
+    addToCart,
+    removeFromCart,
+    updateQuantity,
+    clearCart,
+    getCartTotal,
+    getCartItemCount,
+    getCartItem,
+    clearError,
+    isEmpty: cartItems.length === 0,
+  };
+
+  return (
+    <CartContext.Provider value={value}>
+      {children}
+    </CartContext.Provider>
+  );
+};
