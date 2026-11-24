@@ -29,3 +29,15 @@
     @apply bg-accent-600 hover:bg-accent-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:ring-offset-2;
   }
   
+  .input-field {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200;
+  }
+  
+  .card {
+    @apply bg-white rounded-lg shadow-soft border border-gray-100 overflow-hidden;
+  }
+  
+  .product-card {
+    @apply card hover:shadow-medium transition-all duration-300 transform hover:-translate-y-1;
+  }
+  
