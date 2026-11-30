@@ -103,3 +103,72 @@ const Cart = () => {
                 ))}
               </div>
               
+              <div className="p-6 border-t border-gray-200">
+                <button
+                  onClick={clearCart}
+                  className="text-accent-600 hover:text-accent-700 font-medium"
+                >
+                  Clear Cart
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Order Summary */}
+          <div className="lg:col-span-1">
+            <div className="bg-white rounded-lg shadow-soft p-6 sticky top-8">
+              <h2 className="text-lg font-semibold text-gray-900 mb-4">Order Summary</h2>
+              
+              <div className="space-y-3 mb-6">
+                <div className="flex justify-between text-sm text-gray-600">
+                  <span>Subtotal</span>
+                  <span>{formatPrice(cartTotal)}</span>
+                </div>
+                <div className="flex justify-between text-sm text-gray-600">
+                  <span>Tax (8%)</span>
+                  <span>{formatPrice(tax)}</span>
+                </div>
+                <div className="flex justify-between text-sm text-gray-600">
+                  <span>Shipping</span>
+                  <span>{shipping === 0 ? 'Free' : formatPrice(shipping)}</span>
+                </div>
+                {shipping > 0 && (
+                  <div className="text-xs text-primary-600">
+                    Spend ${(50 - cartTotal).toFixed(2)} more for free shipping
+                  </div>
+                )}
+                <div className="border-t border-gray-200 pt-3">
+                  <div className="flex justify-between text-lg font-semibold text-gray-900">
+                    <span>Total</span>
+                    <span>{formatPrice(total)}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                <button
+                  onClick={() => navigate('/checkout')}
+                  className="w-full btn-primary py-3 text-lg font-medium"
+                >
+                  Proceed to Checkout
+                </button>
+                
+                <Link
+                  to="/products"
+                  className="w-full btn-secondary py-3 text-lg font-medium text-center block"
+                >
+                  Continue Shopping
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Cart;
+
+
+
