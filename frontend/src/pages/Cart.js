@@ -49,3 +49,57 @@ const Cart = () => {
               
               <div className="divide-y divide-gray-200">
                 {cartItems.map((item) => (
+                  <div key={item.product_id} className="p-6 flex items-center space-x-4">
+                    <div className="w-20 h-20 bg-gray-200 rounded-lg flex items-center justify-center">
+                      {item.image_url ? (
+                        <div className="w-full h-full bg-gray-100 rounded-lg flex items-center justify-center overflow-hidden">
+                          <img
+                            src={item.image_url}
+                            alt={item.name}
+                            className="w-full h-full object-contain rounded-lg"
+                          />
+                        </div>
+                      ) : (
+                        <span className="text-gray-400 text-lg">📦</span>
+                      )}
+                    </div>
+                    
+                    <div className="flex-1 min-w-0">
+                      <h3 className="text-lg font-medium text-gray-900 truncate">{item.name}</h3>
+                      <p className="text-gray-500">{formatPrice(item.price)} each</p>
+                    </div>
+                    
+                    <div className="flex items-center space-x-2">
+                      <button
+                        onClick={() => updateQuantity(item.product_id, item.quantity - 1)}
+                        className="p-1 text-gray-400 hover:text-gray-600 transition-colors"
+                      >
+                        <Minus size={16} />
+                      </button>
+                      <span className="text-lg font-medium text-gray-900 w-12 text-center">
+                        {item.quantity}
+                      </span>
+                      <button
+                        onClick={() => updateQuantity(item.product_id, item.quantity + 1)}
+                        className="p-1 text-gray-400 hover:text-gray-600 transition-colors"
+                      >
+                        <Plus size={16} />
+                      </button>
+                    </div>
+                    
+                    <div className="text-right">
+                      <p className="text-lg font-medium text-gray-900">
+                        {formatPrice(item.subtotal)}
+                      </p>
+                    </div>
+                    
+                    <button
+                      onClick={() => removeFromCart(item.product_id)}
+                      className="p-2 text-gray-400 hover:text-accent-600 transition-colors"
+                    >
+                      <Trash2 size={20} />
+                    </button>
+                  </div>
+                ))}
+              </div>
+              
