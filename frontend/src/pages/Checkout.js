@@ -99,3 +99,53 @@ const Checkout = () => {
                 <div className="bg-white rounded-lg shadow-soft p-6">
                   <h2 className="text-xl font-semibold text-gray-900 mb-4">Shipping Information</h2>
                   
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <input
+                      type="text"
+                      name="firstName"
+                      placeholder="First Name *"
+                      value={formData.firstName}
+                      onChange={handleInputChange}
+                      required
+                      className="input-field"
+                    />
+                    <input
+                      type="text"
+                      name="lastName"
+                      placeholder="Last Name *"
+                      value={formData.lastName}
+                      onChange={handleInputChange}
+                      required
+                      className="input-field"
+                    />
+                    <input
+                      type="email"
+                      name="email"
+                      placeholder="Email *"
+                      value={formData.email}
+                      onChange={handleInputChange}
+                      required
+                      className="input-field"
+                    />
+                    <input
+                      type="tel"
+                      name="phone"
+                      placeholder="Phone *"
+                      value={formData.phone}
+                      onChange={handleInputChange}
+                      required
+                      className="input-field"
+                    />
+                    <input
+                      type="text"
+                      name="address"
+                      placeholder="Address *"
+                      value={formData.address}
+                      onChange={handleInputChange}
+                      required
+                      className="input-field md:col-span-2"
+                    />
+                    <input
+                      type="text"
+                      name="city"
+                      placeholder="City *"
