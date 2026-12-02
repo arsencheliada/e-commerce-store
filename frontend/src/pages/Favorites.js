@@ -19,3 +19,16 @@ const Favorites = () => {
     }
     
     // Listen for favorites updates
+    const handleFavoritesUpdate = () => {
+      if (isAuthenticated) {
+        loadFavoriteProducts();
+      }
+    };
+    
+    window.addEventListener('favoritesUpdated', handleFavoritesUpdate);
+    
+    return () => {
+      window.removeEventListener('favoritesUpdated', handleFavoritesUpdate);
+    };
+  }, [isAuthenticated]);
+
