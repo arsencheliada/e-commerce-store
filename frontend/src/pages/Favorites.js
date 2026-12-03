@@ -32,3 +32,22 @@ const Favorites = () => {
     };
   }, [isAuthenticated]);
 
+  const loadFavoriteProducts = async () => {
+    if (!isAuthenticated) {
+      setFavoriteProducts([]);
+      setLoading(false);
+      return;
+    }
+
+    try {
+      setLoading(true);
+      const response = await api.get(endpoints.favorites.list);
+      setFavoriteProducts(response.data || []);
+    } catch (error) {
+      console.error('Failed to load favorite products:', error);
+      setFavoriteProducts([]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
