@@ -80,3 +80,33 @@ const Favorites = () => {
     }
   };
 
+  const formatPrice = (price) => {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+    }).format(price);
+  };
+
+  const renderRating = (rating, reviewCount) => {
+    if (!rating) return null;
+
+    return (
+      <div className="flex items-center space-x-1">
+        <div className="flex items-center">
+          {[...Array(5)].map((_, i) => (
+            <Star
+              key={i}
+              size={14}
+              className={`${
+                i < Math.floor(rating)
+                  ? 'text-yellow-400 fill-current'
+                  : 'text-gray-300'
+              }`}
+            />
+          ))}
+        </div>
+        <span className="text-xs text-gray-500">({reviewCount})</span>
+      </div>
+    );
+  };
+
