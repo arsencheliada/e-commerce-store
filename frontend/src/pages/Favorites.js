@@ -166,3 +166,82 @@ const Favorites = () => {
                 </Link>
                 
                 {/* Remove from Favorites Button */}
+                <button 
+                  onClick={() => handleToggleFavorite(product.id)}
+                  className="absolute top-2 right-2 p-2 bg-red-500 rounded-full shadow-soft opacity-0 group-hover:opacity-100 transition-all duration-200 hover:bg-red-600"
+                  title="Remove from favorites"
+                >
+                  <Heart size={16} className="text-white fill-current" />
+                </button>
+                
+                {/* Stock Badge */}
+                {product.stock <= 10 && product.stock > 0 && (
+                  <span className="absolute top-2 left-2 badge badge-warning">
+                    Low Stock
+                  </span>
+                )}
+                {product.stock === 0 && (
+                  <span className="absolute top-2 left-2 badge badge-error">
+                    Out of Stock
+                  </span>
+                )}
+              </div>
+
+              {/* Product Info */}
+              <div className="p-4">
+                {/* Category */}
+                <div className="text-xs text-primary-600 font-medium mb-1">
+                  {product.category}
+                </div>
+
+                {/* Product Name */}
+                <Link to={`/products/${product.id}`}>
+                  <h3 className="font-medium text-gray-900 mb-2 line-clamp-2 hover:text-primary-600 transition-colors">
+                    {product.name}
+                  </h3>
+                </Link>
+
+                {/* Rating */}
+                {renderRating(product.rating, product.review_count)}
+
+                {/* Price */}
+                <div className="mt-2 mb-3">
+                  <span className="text-lg font-bold text-gray-900">
+                    {formatPrice(product.price)}
+                  </span>
+                </div>
+
+                {/* Add to Cart Button */}
+                <button
+                  onClick={() => handleAddToCart(product)}
+                  disabled={isAdding[product.id] || product.stock === 0}
+                  className={`w-full flex items-center justify-center space-x-2 py-2 px-4 rounded-lg font-medium transition-all duration-200 ${
+                    product.stock === 0
+                      ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                      : 'bg-primary-600 hover:bg-primary-700 text-white hover:shadow-medium'
+                  }`}
+                >
+                  {isAdding[product.id] ? (
+                    <>
+                      <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                      <span>Adding...</span>
+                    </>
+                  ) : (
+                    <>
+                      <ShoppingCart size={16} />
+                      <span>
+                        {product.stock === 0 ? 'Out of Stock' : 'Add to Cart'}
+                      </span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Favorites;
