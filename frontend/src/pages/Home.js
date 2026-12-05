@@ -83,3 +83,55 @@ const Home = () => {
             <div className="hidden lg:block">
               <div className="relative">
                 <div className="absolute inset-0 bg-gradient-to-br from-primary-400 to-primary-600 rounded-3xl transform rotate-6"></div>
+                <div className="relative bg-white rounded-3xl p-8 shadow-strong">
+                  <div className="grid grid-cols-2 gap-4">
+                    {heroCategories.map((category, index) => (
+                      <div
+                        key={category.name}
+                        className={`${category.color} rounded-2xl p-6 text-white text-center transform hover:scale-105 transition-transform duration-300`}
+                        style={{ animationDelay: `${index * 100}ms` }}
+                      >
+                        <div className="text-4xl mb-2">{category.icon}</div>
+                        <div className="font-semibold">{category.name}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Categories Section */}
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+              Shop by Category
+            </h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Explore our wide range of products organized by category for easy navigation
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {categories.map((category) => (
+              <Link
+                key={category.id}
+                to={`/products?category=${encodeURIComponent(category.name)}`}
+                className="group"
+              >
+                <div className="bg-white rounded-xl p-6 text-center shadow-soft hover:shadow-medium transition-all duration-300 transform hover:-translate-y-1">
+                  <div className="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-primary-200 transition-colors">
+                    <span className="text-2xl text-primary-600">
+                      {category.name === 'Electronics' ? '📱' :
+                       category.name === 'Clothing' ? '👕' :
+                       category.name === 'Home & Garden' ? '🏠' :
+                       category.name === 'Sports' ? '⚽' : '🛍️'}
+                    </span>
+                  </div>
+                  <h3 className="font-semibold text-gray-900 group-hover:text-primary-600 transition-colors">
+                    {category.name}
+                  </h3>
+                  {category.description && (
