@@ -135,3 +135,73 @@ const Home = () => {
                     {category.name}
                   </h3>
                   {category.description && (
+                    <p className="text-sm text-gray-500 mt-1 line-clamp-2">
+                      {category.description}
+                    </p>
+                  )}
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Products Section */}
+      <section className="py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between mb-12">
+            <div>
+              <h2 className="text-3xl font-bold text-gray-900 mb-4">
+                Featured Products
+              </h2>
+              <p className="text-lg text-gray-600">
+                Handpicked products that our customers love
+              </p>
+            </div>
+            <Link
+              to="/products"
+              className="btn-primary inline-flex items-center space-x-2"
+            >
+              <span>View All</span>
+              <ArrowRight size={16} />
+            </Link>
+          </div>
+          
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {featuredProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-16 bg-gradient-to-r from-secondary-800 to-secondary-900 text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl font-bold mb-4">
+            Ready to Start Shopping?
+          </h2>
+          <p className="text-xl text-secondary-200 mb-8 max-w-2xl mx-auto">
+            Join thousands of satisfied customers who trust us for quality products and exceptional service.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link
+              to="/products"
+              className="btn-accent text-lg px-8 py-3"
+            >
+              Browse Products
+            </Link>
+            <Link
+              to="/signup"
+              className="btn-secondary text-lg px-8 py-3 border-white text-white hover:bg-white hover:text-secondary-800"
+            >
+              Create Account
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default Home;
