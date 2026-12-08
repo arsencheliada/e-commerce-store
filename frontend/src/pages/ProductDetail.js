@@ -21,3 +21,24 @@ const ProductDetail = () => {
   const loadProduct = useCallback(async () => {
     try {
       setLoading(true);
+      const response = await api.get(endpoints.products.detail(id));
+      setProduct(response.data);
+    } catch (error) {
+      console.error('Failed to load product:', error);
+      navigate('/products');
+    } finally {
+      setLoading(false);
+    }
+  }, [id, navigate]);
+
+  useEffect(() => {
+    loadProduct();
+  }, [loadProduct]);
+
+  // Check if product is favorited on component mount
+  useEffect(() => {
+    if (!id || !isAuthenticated) {
+      setIsFavorited(false);
+      return;
+    }
+
