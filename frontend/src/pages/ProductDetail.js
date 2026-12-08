@@ -42,3 +42,16 @@ const ProductDetail = () => {
       return;
     }
 
+    const checkFavorite = async () => {
+      try {
+        const response = await api.get(endpoints.favorites.check(id));
+        setIsFavorited(response.data.is_favorited);
+      } catch (error) {
+        console.error('Failed to check favorite status:', error);
+        setIsFavorited(false);
+      }
+    };
+
+    checkFavorite();
+  }, [id, isAuthenticated]);
+
