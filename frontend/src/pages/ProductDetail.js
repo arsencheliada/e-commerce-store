@@ -55,3 +55,28 @@ const ProductDetail = () => {
     checkFavorite();
   }, [id, isAuthenticated]);
 
+  const handleToggleFavorite = async () => {
+    if (!isAuthenticated) {
+      navigate('/login');
+      return;
+    }
+
+    try {
+      if (isFavorited) {
+        // Remove from favorites
+        await api.delete(endpoints.favorites.remove(id));
+        setIsFavorited(false);
+      } else {
+        // Add to favorites
+        await api.post(endpoints.favorites.add(id));
+        setIsFavorited(true);
+      }
+      
+      // Dispatch custom event to update header count in real-time
+      window.dispatchEvent(new CustomEvent('favoritesUpdated'));
+    } catch (error) {
+      console.error('Failed to toggle favorite:', error);
+      // Optionally show error message to user
+    }
+  };
+
