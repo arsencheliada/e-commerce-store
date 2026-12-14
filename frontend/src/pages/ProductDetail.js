@@ -208,3 +208,75 @@ const ProductDetail = () => {
             </div>
 
             {product.stock > 0 && (
+              <div className="space-y-4">
+                <div className="flex items-center space-x-4">
+                  <label htmlFor="quantity" className="text-sm font-medium text-gray-700">
+                    Quantity:
+                  </label>
+                  <select
+                    id="quantity"
+                    value={quantity}
+                    onChange={(e) => setQuantity(parseInt(e.target.value))}
+                    className="input-field w-20"
+                  >
+                    {[...Array(Math.min(10, product.stock))].map((_, i) => (
+                      <option key={i + 1} value={i + 1}>
+                        {i + 1}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="flex space-x-4">
+                  <button
+                    onClick={handleAddToCart}
+                    disabled={addingToCart}
+                    className="flex-1 btn-primary py-3 text-lg font-medium flex items-center justify-center space-x-2"
+                  >
+                    {addingToCart ? (
+                      <>
+                        <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                        <span>Adding...</span>
+                      </>
+                    ) : (
+                      <>
+                        <ShoppingCart size={20} />
+                        <span>Add to Cart</span>
+                      </>
+                    )}
+                  </button>
+
+                  {/* Favorite Button - Only show when logged in */}
+                  {isAuthenticated && (
+                    <button 
+                      onClick={handleToggleFavorite}
+                      className={`p-3 border rounded-lg transition-colors ${
+                        isFavorited 
+                          ? 'border-red-500 bg-red-50 text-red-600 hover:bg-red-100' 
+                          : 'border-gray-300 text-gray-600 hover:bg-gray-50'
+                      }`}
+                      title={isFavorited ? 'Remove from favorites' : 'Add to favorites'}
+                    >
+                      <Heart 
+                        size={20} 
+                        className={isFavorited ? 'fill-current' : ''} 
+                      />
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {product.stock === 0 && (
+              <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                <p className="text-gray-600 text-center">This product is currently out of stock</p>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ProductDetail;
