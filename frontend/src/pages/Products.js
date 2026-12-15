@@ -49,3 +49,33 @@ const Products = () => {
       setTotalProducts(response.data.total || 0);
       
       // Update URL params only if they're different to avoid infinite loops
+      const currentParams = new URLSearchParams(searchParams);
+      const paramsChanged = 
+        currentParams.get('page') !== params.get('page') ||
+        currentParams.get('search') !== params.get('search') ||
+        currentParams.get('category') !== params.get('category') ||
+        currentParams.get('min_price') !== params.get('min_price') ||
+        currentParams.get('max_price') !== params.get('max_price') ||
+        currentParams.get('sort_by') !== params.get('sort_by') ||
+        currentParams.get('sort_order') !== params.get('sort_order');
+      
+      if (paramsChanged) {
+        isInternalUpdate.current = true;
+        setSearchParams(params, { replace: true });
+      }
+    } catch (error) {
+      console.error('❌ Failed to load products:', error);
+      console.error('❌ Error details:', {
+        message: error.message,
+        code: error.code,
+        response: error.response,
+        request: error.request,
+        config: error.config
+      });
+    } finally {
+      setLoading(false);
+    }
+  }, [currentPage, searchQuery, selectedCategory, priceRange, sortBy, sortOrder, searchParams, setSearchParams]);
+
+  // Sync state with URL params when they change (e.g., from header search)
+  // Use a ref to track if we're updating from internal state change
