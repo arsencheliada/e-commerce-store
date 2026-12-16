@@ -118,3 +118,26 @@ const Products = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const loadCategories = async () => {
+    try {
+      const response = await api.get(endpoints.products.categories, { timeout: 5000 });
+      setCategories(response.data || []);
+    } catch (error) {
+      console.error('Failed to load categories:', error);
+      // Set empty array on error to prevent UI issues
+      setCategories([]);
+    }
+  };
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    // Reset to page 1 when searching - loadProducts will run automatically
+    // because searchQuery is in the dependency array
+    setCurrentPage(1);
+  };
+
+  const clearSearch = () => {
+    setSearchQuery('');
+    setCurrentPage(1);
+  };
+
