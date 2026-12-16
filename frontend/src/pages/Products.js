@@ -79,3 +79,18 @@ const Products = () => {
 
   // Sync state with URL params when they change (e.g., from header search)
   // Use a ref to track if we're updating from internal state change
+  const isInternalUpdate = useRef(false);
+  
+  useEffect(() => {
+    // Skip if this is an internal update (to prevent loops)
+    if (isInternalUpdate.current) {
+      isInternalUpdate.current = false;
+      return;
+    }
+
+    const urlSearch = searchParams.get('search') || '';
+    const urlCategory = searchParams.get('category') || '';
+    const urlMinPrice = searchParams.get('min_price') || '';
+    const urlMaxPrice = searchParams.get('max_price') || '';
+    const urlSortBy = searchParams.get('sort_by') || 'name';
+    const urlSortOrder = searchParams.get('sort_order') || 'asc';
