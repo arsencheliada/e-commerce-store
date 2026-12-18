@@ -261,3 +261,103 @@ const Products = () => {
             </div>
 
             {/* View Mode Toggle */}
+            <div className="flex items-center space-x-2">
+              <button
+                onClick={() => setViewMode('grid')}
+                className={`p-2 rounded-lg border ${
+                  viewMode === 'grid'
+                    ? 'bg-primary-600 text-white border-primary-600'
+                    : 'border-gray-300 hover:bg-gray-50'
+                }`}
+              >
+                <Grid size={20} />
+              </button>
+              <button
+                onClick={() => setViewMode('list')}
+                className={`p-2 rounded-lg border ${
+                  viewMode === 'list'
+                    ? 'bg-primary-600 text-white border-primary-600'
+                    : 'border-gray-300 hover:bg-gray-50'
+                }`}
+              >
+                <List size={20} />
+              </button>
+            </div>
+
+            {/* Filters Toggle */}
+            <button
+              onClick={() => setShowFilters(!showFilters)}
+              className="btn-secondary inline-flex items-center space-x-2"
+            >
+              <Filter size={16} />
+              <span>Filters</span>
+            </button>
+          </div>
+
+          {/* Filters Panel */}
+          {showFilters && (
+            <div className="mt-6 pt-6 border-t border-gray-200">
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                {/* Category Filter */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Category
+                  </label>
+                  <select
+                    value={selectedCategory}
+                    onChange={(e) => {
+                      setSelectedCategory(e.target.value);
+                      handleFilterChange();
+                    }}
+                    className="input-field"
+                  >
+                    <option value="">All Categories</option>
+                    {categories.map((category) => (
+                      <option key={category.id} value={category.name}>
+                        {category.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Price Range */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Min Price
+                  </label>
+                  <input
+                    type="number"
+                    placeholder="0"
+                    value={priceRange.min}
+                    onChange={(e) => {
+                      setPriceRange(prev => ({ ...prev, min: e.target.value }));
+                      handleFilterChange();
+                    }}
+                    className="input-field"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Max Price
+                  </label>
+                  <input
+                    type="number"
+                    placeholder="1000"
+                    value={priceRange.max}
+                    onChange={(e) => {
+                      setPriceRange(prev => ({ ...prev, max: e.target.value }));
+                      handleFilterChange();
+                    }}
+                    className="input-field"
+                  />
+                </div>
+
+                {/* Sort */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Sort By
+                  </label>
+                  <select
+                    value={`${sortBy}-${sortOrder}`}
+                    onChange={(e) => {
