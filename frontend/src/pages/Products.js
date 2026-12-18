@@ -141,3 +141,23 @@ const Products = () => {
     setCurrentPage(1);
   };
 
+  const handleFilterChange = () => {
+    setCurrentPage(1);
+  };
+
+  const clearFilters = () => {
+    setSearchQuery('');
+    setSelectedCategory('');
+    setPriceRange({ min: '', max: '' });
+    setSortBy('name');
+    setSortOrder('asc');
+    setCurrentPage(1);
+  };
+
+  const totalPages = Math.ceil(totalProducts / itemsPerPage);
+
+  const renderPagination = () => {
+    if (totalPages <= 1) return null;
+
+    const pages = [];
+    const startPage = Math.max(1, currentPage - 2);
